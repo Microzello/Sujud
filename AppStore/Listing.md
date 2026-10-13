@@ -73,8 +73,10 @@ Sign-in required: **No**.
 
 These are in `Screenshots/`, at the exact sizes App Store Connect asks for, as RGB PNGs with no alpha channel. Drag each set into its slot in order:
 
-- iPhone with Dynamic Island, medium display (1206 × 2622): `iPhone 6.3 - 1 Dark`, `iPhone 6.3 - 2 Light`, `iPhone 6.3 - 3 Map`
-- If App Store Connect asks for a large display instead, the same three are in `iPhone 6.9` (1320 × 2868), the original simulator size
+- iPhone with Dynamic Island, medium display (1206 × 2622): `iPhone 6.3 - 1 Dark`, `iPhone 6.3 - 2 Light`, `iPhone 6.3 - 3 Map`, `iPhone 6.3 - 4 Widgets`, `iPhone 6.3 - 5 Settings`
+- If App Store Connect asks for a large display instead, the same five are in `iPhone 6.9` (1320 × 2868), the original simulator size
+
+`4 Widgets` joins two simulator screenshots taken seconds apart: the top of the Today View (the medium widget, and the Live Activity in the Dynamic Island) fades into the bottom of the Lock Screen (the Live Activity and the Lock Screen widgets). The Lock Screen's "Swipe up to open" hint is painted out.
 - iPad 13" Display (2064 × 2752): `iPad 13 - 1 Dark`, `iPad 13 - 2 Light`, `iPad 13 - 3 Map`
 - Apple Watch (416 × 496): `Apple Watch - 1`
 - Mac (2880 × 1800): `Mac - 1`

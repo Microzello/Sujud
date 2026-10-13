@@ -14,7 +14,10 @@ struct ClockRow: Identifiable {
     let caption: String
     let name: String
     let date: Date?
-    var onTap: (() -> Void)? = nil
+    /// Tints the caption, for the prayer whose Live Activity is running.
+    var isSelected = false
+    /// Called with the row's frame in global coordinates.
+    var onTap: ((CGRect) -> Void)? = nil
 }
 
 /// The title and rows, without scrolling.
@@ -43,13 +46,14 @@ struct ClockListContent: View {
 
 struct ClockRowView: View {
     let row: ClockRow
+    @State private var frame = CGRect.zero
 
     var body: some View {
         HStack(alignment: .lastTextBaseline) {
             VStack(alignment: .leading, spacing: ClockMetrics.captionSpacing) {
                 Text(row.caption)
                     .font(ClockMetrics.captionFont)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(row.isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                     .monospacedDigit()
                 Text(row.name)
                     .font(ClockMetrics.nameFont)
@@ -66,9 +70,11 @@ struct ClockRowView: View {
         .padding(.top, ClockMetrics.rowTop)
         .padding(.bottom, ClockMetrics.rowBottom)
         .contentShape(Rectangle())
-        .onTapGesture { row.onTap?() }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
+        .onTapGesture { row.onTap?(frame) }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(row.onTap == nil ? [] : .isButton)
+        .accessibilityAddTraits(row.isSelected ? .isSelected : [])
     }
 }
 

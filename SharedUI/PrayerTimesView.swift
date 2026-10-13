@@ -10,6 +10,15 @@ import SwiftUI
 /// Clock app's World Clock page, titled with the countdown to the next prayer.
 struct PrayerTimesView: View {
     let location: CLLocation
+    #if os(iOS)
+    @Environment(\.scenePhase) private var scenePhase
+    /// The prayer time the running Live Activity counts down to.
+    @State private var liveActivityDate: Date?
+    @State private var flight: LiveActivityFlight?
+    @State private var liveActivityStarts = 0
+    @State private var liveActivityStops = 0
+    @State private var liveActivityFailures = 0
+    #endif
 
     var body: some View {
         // Ticks on whole seconds so the countdowns never skip a digit.
@@ -21,6 +30,23 @@ struct PrayerTimesView: View {
             )
             content(timetable: timetable, now: context.date)
         }
+        #if os(iOS)
+        .overlay {
+            if let flight {
+                LiveActivityFlightView(flight: flight) { self.flight = nil }
+                    .id(flight.id)
+            }
+        }
+        .sensoryFeedback(.success, trigger: liveActivityStarts)
+        .sensoryFeedback(.impact(weight: .light), trigger: liveActivityStops)
+        .sensoryFeedback(.error, trigger: liveActivityFailures)
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            // The countdown may have been dismissed from the Lock Screen.
+            if phase == .active {
+                liveActivityDate = PrayerLiveActivity.current
+            }
+        }
+        #endif
     }
 
     @ViewBuilder
@@ -47,7 +73,8 @@ struct PrayerTimesView: View {
                         caption: Self.caption(for: upcoming[prayer], now: now),
                         name: prayer.localizedName,
                         date: upcoming[prayer]?.date,
-                        onTap: Self.tapAction(for: upcoming[prayer])
+                        isSelected: hasLiveActivity(upcoming[prayer]),
+                        onTap: tapAction(for: upcoming[prayer])
                     )
                 }
             )
@@ -68,15 +95,45 @@ struct PrayerTimesView: View {
             : String(localized: "\(countdown), tomorrow")
     }
 
-    /// Tapping a prayer starts a Live Activity counting down to it (iPhone only).
-    private static func tapAction(for event: PrayerEvent?) -> (() -> Void)? {
+    private func hasLiveActivity(_ event: PrayerEvent?) -> Bool {
+        #if os(iOS)
+        guard let event, let liveActivityDate else { return false }
+        return abs(event.date.timeIntervalSince(liveActivityDate)) < 1
+        #else
+        return false
+        #endif
+    }
+
+    /// Tapping a prayer starts a Live Activity counting down to it, and
+    /// tapping it again stops it (iPhone only).
+    private func tapAction(for event: PrayerEvent?) -> ((CGRect) -> Void)? {
         #if os(iOS)
         guard let event else { return nil }
-        return { PrayerLiveActivity.start(for: event) }
+        return { frame in toggleLiveActivity(for: event, from: frame) }
         #else
         return nil
         #endif
     }
+
+    #if os(iOS)
+    private func toggleLiveActivity(for event: PrayerEvent, from frame: CGRect) {
+        if hasLiveActivity(event) {
+            PrayerLiveActivity.end()
+            liveActivityDate = nil
+            liveActivityStops += 1
+        } else if PrayerLiveActivity.start(for: event) {
+            liveActivityDate = event.date
+            flight = LiveActivityFlight(
+                source: frame,
+                name: event.prayer.shortName,
+                countdown: Countdown.string(from: .now, to: event.date)
+            )
+            liveActivityStarts += 1
+        } else {
+            liveActivityFailures += 1
+        }
+    }
+    #endif
 }
 
 enum Countdown {

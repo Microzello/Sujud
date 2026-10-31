@@ -46,12 +46,10 @@ struct CountdownView: View {
                 .focusEffectDisabled()
                 .focused($focus, equals: .countdown)
                 ZStack {
-                    // Invisible until focused, so the screen stays black.
                     if let chooseCity {
                         Button("Choose City", systemImage: "location", action: chooseCity)
+                            .buttonStyle(HiddenUntilFocusedButtonStyle())
                             .focused($focus, equals: .chooseCity)
-                            .opacity(focus == .chooseCity ? 1 : 0)
-                            .animation(.easeOut(duration: 0.2), value: focus)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -82,8 +80,10 @@ struct CountdownView: View {
                         .transition(.move(edge: .trailing).combined(with: .opacity))
                 }
             }
-            .offset(Self.drift(minute: minute, radius: driftRadius))
-            .animation(.easeInOut(duration: 2), value: minute)
+            // Only the drift is animated, so the digits don't cross-fade.
+            .animation(.easeInOut(duration: 2)) { content in
+                content.offset(Self.drift(minute: minute, radius: driftRadius))
+            }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
@@ -151,5 +151,29 @@ private struct TodaysTimes: View {
 private struct BareButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+    }
+}
+
+/// Black on black until focused, then white like the system's focused
+/// buttons. Transparent buttons can't take focus, so it's drawn in black
+/// instead, which leaves the pixels off.
+private struct HiddenUntilFocusedButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HiddenUntilFocusedLabel(configuration: configuration)
+    }
+}
+
+private struct HiddenUntilFocusedLabel: View {
+    let configuration: ButtonStyleConfiguration
+    @Environment(\.isFocused) private var isFocused
+
+    var body: some View {
+        configuration.label
+            .foregroundStyle(.black)
+            .padding(.horizontal, 40)
+            .padding(.vertical, 20)
+            .background(isFocused ? Color.white : Color.black, in: Capsule())
+            .scaleEffect(isFocused ? (configuration.isPressed ? 1.05 : 1.1) : 1)
+            .animation(.easeOut(duration: 0.2), value: isFocused)
     }
 }

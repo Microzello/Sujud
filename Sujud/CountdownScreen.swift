@@ -138,6 +138,7 @@ private struct CountdownView: View {
                 if let next = timetable.status(at: context.date).next {
                     // The small widget's layout, scaled up from its 158-point size.
                     let scale = min(proxy.size.width * 0.25, proxy.size.height * 0.4) / 158
+                    let radius = min(proxy.size.width, proxy.size.height) * 0.04
                     let minute = Int(context.date.timeIntervalSinceReferenceDate / 60)
                     VStack(spacing: 2 * scale) {
                         Text(next.prayer.localizedName)
@@ -150,8 +151,10 @@ private struct CountdownView: View {
                             .foregroundStyle(.secondary)
                     }
                     .lineLimit(1)
-                    .offset(Self.drift(minute: minute, radius: min(proxy.size.width, proxy.size.height) * 0.04))
-                    .animation(.easeInOut(duration: 2), value: minute)
+                    // Only the drift is animated, so the digits don't cross-fade.
+                    .animation(.easeInOut(duration: 2)) { content in
+                        content.offset(Self.drift(minute: minute, radius: radius))
+                    }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }

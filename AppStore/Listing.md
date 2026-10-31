@@ -41,6 +41,7 @@ Choose **"No, we do not collect data from this app"**. The label then reads **Da
 > • Tap a prayer to follow its countdown in a Live Activity.
 > • Qibla compass on devices with a compass.
 > • An Apple Watch app and complications.
+> • On the Mac, a full-screen countdown on a black screen.
 > • Follows your device's language and 12- or 24-hour time.
 >
 > To choose a calculation method, go to Settings › Apps › Sujud. Muslim World League is the default. ISNA, Egypt, Makkah (Umm al-Qura), Karachi, Tehran, Jafari, France, Russia and Singapore are also available, each with Standard or Hanafi Asr.
@@ -68,6 +69,7 @@ Sign-in required: **No**.
 > • The Qibla tab appears only on devices with a compass.
 > • Widgets: Lock Screen (gauge, rectangular, inline) and Home Screen (small, medium, large).
 > • The Apple Watch app includes complications.
+> • Mac: the button at the bottom left of the window (or View › Full-Screen Countdown, ⇧⌘F) turns every display black and shows the countdown to the next prayer, with the pointer hidden. Press any key or click to close it.
 
 ## Screenshots
 

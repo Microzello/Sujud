@@ -42,6 +42,17 @@ struct SujudApp: App {
         // A seamless window, like the Clock app.
         .windowStyle(.hiddenTitleBar)
         .windowBackgroundDragBehavior(.enabled)
+        .commands {
+            CommandGroup(after: .toolbar) {
+                Button("Full-Screen Countdown") {
+                    if let location = locationService.location {
+                        CountdownScreen.show(location: location)
+                    }
+                }
+                .keyboardShortcut("f", modifiers: [.command, .shift])
+                .disabled(locationService.location == nil)
+            }
+        }
         #endif
         #if os(iOS)
         .backgroundTask(.appRefresh(NotificationScheduler.refreshTaskIdentifier)) {

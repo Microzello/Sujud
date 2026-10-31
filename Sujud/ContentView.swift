@@ -63,20 +63,48 @@ struct ContentView: View {
     #else
     private var screens: some View {
         PrayerTimesScreen()
+            .overlay(alignment: .bottomLeading) {
+                CornerButton("Full-Screen Countdown", systemImage: "arrow.up.left.and.arrow.down.right") {
+                    if let location = locationService.location {
+                        CountdownScreen.show(location: location)
+                    }
+                }
+                .disabled(locationService.location == nil)
+            }
             .overlay(alignment: .bottomTrailing) {
-                Button("Location", systemImage: "map") {
+                CornerButton("Location", systemImage: "map") {
                     choosingLocation = true
                 }
-                .labelStyle(.iconOnly)
-                .font(.title3)
-                .buttonStyle(.borderless)
-                .frame(width: 44, height: 44)
-                .background(.regularMaterial, in: Circle())
-                .padding(16)
             }
     }
     #endif
 }
+
+#if os(macOS)
+/// A round button floating in a corner of the window.
+private struct CornerButton: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    let action: () -> Void
+
+    init(_ title: LocalizedStringKey, systemImage: String, action: @escaping () -> Void) {
+        self.title = title
+        self.systemImage = systemImage
+        self.action = action
+    }
+
+    var body: some View {
+        Button(title, systemImage: systemImage, action: action)
+            .labelStyle(.iconOnly)
+            .font(.title3)
+            .buttonStyle(.borderless)
+            .frame(width: 44, height: 44)
+            .background(.regularMaterial, in: Circle())
+            .help(title)
+            .padding(16)
+    }
+}
+#endif
 
 private struct PrayerTimesScreen: View {
     var body: some View {

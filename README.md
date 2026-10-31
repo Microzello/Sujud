@@ -6,6 +6,7 @@ Prayer times for where you are, and nothing else. For iPhone, iPad, Apple Watch 
 - Uses your current location, or any place you choose on the map
 - Every time is calculated on the device, even offline, and nothing is collected
 - Notifications, widgets, Live Activities and a Qibla compass
+- On the Mac, a full-screen countdown on a black screen
 - The calculation method is in Settings › Apps › Sujud (Muslim World League by default)
 
 ## Support

@@ -136,14 +136,6 @@ struct PrayerTimesView: View {
     #endif
 }
 
-enum Countdown {
-    /// "1:23:45", rounded up so it reaches 0:00:00 exactly on time.
-    static func string(from now: Date, to date: Date) -> String {
-        let seconds = max(Int(date.timeIntervalSince(now).rounded(.up)), 0)
-        return Duration.seconds(seconds).formatted(.time(pattern: .hourMinuteSecond))
-    }
-}
-
 #if os(watchOS)
 /// "Maghrib in 1:23:45"
 struct NextPrayerHeader: View {

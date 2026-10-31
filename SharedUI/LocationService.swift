@@ -33,7 +33,9 @@ final class LocationService: NSObject {
     /// Whether this device has a compass. The simulator has none, so it
     /// pretends to face north to keep the Qibla screen previewable.
     static var hasCompass: Bool {
-        #if targetEnvironment(simulator)
+        #if os(tvOS)
+        false
+        #elseif targetEnvironment(simulator)
         true
         #else
         CLLocationManager.headingAvailable()
@@ -66,9 +68,9 @@ final class LocationService: NSObject {
     func refresh() {
         switch manager.authorizationStatus {
         case .notDetermined:
-            #if os(watchOS)
-            // The watch has no map, so it asks straight away; the place
-            // chosen on the iPhone is the fallback.
+            #if os(watchOS) || os(tvOS)
+            // The watch and Apple TV have no map, so they ask straight away.
+            // On the watch, the place chosen on the iPhone is the fallback.
             manager.requestWhenInUseAuthorization()
             #endif
         case .denied, .restricted:
@@ -120,9 +122,9 @@ final class LocationService: NSObject {
         location = saved
     }
 
-    // Macs have no compass, so heading updates are iOS and watchOS only.
+    // Macs and Apple TVs have no compass, so heading updates are iOS and watchOS only.
     func startHeadingUpdates() {
-        #if !os(macOS)
+        #if os(iOS) || os(watchOS)
         headingClients += 1
         guard headingClients == 1, CLLocationManager.headingAvailable() else { return }
         #if os(iOS)
@@ -139,7 +141,7 @@ final class LocationService: NSObject {
     }
 
     func stopHeadingUpdates() {
-        #if !os(macOS)
+        #if os(iOS) || os(watchOS)
         headingClients = max(headingClients - 1, 0)
         guard headingClients == 0 else { return }
         #if os(iOS)
@@ -209,7 +211,7 @@ extension LocationService: CLLocationManagerDelegate {
         }
     }
 
-    #if !os(macOS)
+    #if os(iOS) || os(watchOS)
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
         guard newHeading.headingAccuracy >= 0 else { return }
         let degrees = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading

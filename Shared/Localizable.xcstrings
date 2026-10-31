@@ -214,6 +214,77 @@
         }
       }
     },
+    "Allow location access for Sujud in Settings." : {
+      "comment" : "Shown on Apple TV when location access is denied",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح لسجود بالوصول إلى الموقع في الإعدادات."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সেটিংসে সুজুদকে অবস্থানের অনুমতি দিন।"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube Sujud in den Einstellungen den Zugriff auf deinen Standort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que Sujud acceda a tu ubicación en Ajustes."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "در تنظیمات به سجود اجازهٔ دسترسی به مکان بدهید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez Sujud à accéder à votre position dans Réglages."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan Sujud mengakses lokasi di Pengaturan."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benarkan Sujud mengakses lokasi dalam Seting."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите Sujud доступ к геопозиции в Настройках."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar’da Sujud’un konumunuza erişmesine izin verin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سیٹنگز میں سجود کو مقام تک رسائی کی اجازت دیں۔"
+          }
+        }
+      }
+    },
     "Allow location access, or choose a location in Sujud on your iPhone." : {
       "comment" : "Shown on Apple Watch when location permission is denied",
       "localizations" : {

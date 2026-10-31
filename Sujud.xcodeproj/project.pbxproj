@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		5B00AA000000000000000050 /* SujudWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5B00AA000000000000000001 /* SujudWidgetsExtension.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		5B00AA000000000000000051 /* SujudWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 5B00AA000000000000000002 /* SujudWatch.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5B00AA000000000000000050 /* SujudWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5B00AA000000000000000001 /* SujudWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5B00AA000000000000000051 /* SujudWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 5B00AA000000000000000002 /* SujudWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5B00AA000000000000000052 /* SujudWatchWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5B00AA000000000000000003 /* SujudWatchWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -93,6 +93,7 @@
 		5B00AA000000000000000001 /* SujudWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SujudWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5B00AA000000000000000002 /* SujudWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SujudWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5B00AA000000000000000003 /* SujudWatchWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SujudWatchWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B00AA000000000000000004 /* SujudTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SujudTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -117,6 +118,28 @@
 			);
 			target = 5B00AA000000000000000062 /* SujudWatchWidgetsExtension */;
 		};
+		5B00AA000000000000000023 /* Exceptions for "Sujud" folder in "SujudTV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Settings.bundle,
+			);
+			target = 5B00AA000000000000000063 /* SujudTV */;
+		};
+		5B00AA000000000000000024 /* Exceptions for "SharedUI" folder in "SujudTV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				LocationGate.swift,
+				LocationService.swift,
+			);
+			target = 5B00AA000000000000000063 /* SujudTV */;
+		};
+		5B00AA000000000000000025 /* Exceptions for "Shared" folder in "SujudTV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				InfoPlist.xcstrings,
+			);
+			target = 5B00AA000000000000000063 /* SujudTV */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -124,6 +147,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				5B00AA000000000000000020 /* Exceptions for "Sujud" folder in "Sujud" target */,
+				5B00AA000000000000000023 /* Exceptions for "Sujud" folder in "SujudTV" target */,
 			);
 			path = Sujud;
 			sourceTree = "<group>";
@@ -140,11 +164,17 @@
 		};
 		5B00AA000000000000000010 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5B00AA000000000000000025 /* Exceptions for "Shared" folder in "SujudTV" target */,
+			);
 			path = Shared;
 			sourceTree = "<group>";
 		};
 		5B00AA000000000000000011 /* SharedUI */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5B00AA000000000000000024 /* Exceptions for "SharedUI" folder in "SujudTV" target */,
+			);
 			path = SharedUI;
 			sourceTree = "<group>";
 		};
@@ -172,6 +202,11 @@
 				5B00AA000000000000000022 /* Exceptions for "SujudWatchWidgets" folder in "SujudWatchWidgetsExtension" target */,
 			);
 			path = SujudWatchWidgets;
+			sourceTree = "<group>";
+		};
+		5B00AA000000000000000016 /* SujudTV */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SujudTV;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -219,6 +254,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5B00AA000000000000000091 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -232,6 +274,7 @@
 				5B00AA000000000000000013 /* SujudWidgets */,
 				5B00AA000000000000000014 /* SujudWatch */,
 				5B00AA000000000000000015 /* SujudWatchWidgets */,
+				5B00AA000000000000000016 /* SujudTV */,
 				07A2883C306DC3FC00958C16 /* SujudTests */,
 				07A28846306DC3FC00958C16 /* SujudUITests */,
 				07A2882D306DC3F400958C16 /* Products */,
@@ -247,6 +290,7 @@
 				5B00AA000000000000000001 /* SujudWidgetsExtension.appex */,
 				5B00AA000000000000000002 /* SujudWatch.app */,
 				5B00AA000000000000000003 /* SujudWatchWidgetsExtension.appex */,
+				5B00AA000000000000000004 /* SujudTV.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -402,6 +446,29 @@
 			productReference = 5B00AA000000000000000003 /* SujudWatchWidgetsExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		5B00AA000000000000000063 /* SujudTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5B00AA000000000000000089 /* Build configuration list for PBXNativeTarget "SujudTV" */;
+			buildPhases = (
+				5B00AA000000000000000090 /* Sources */,
+				5B00AA000000000000000091 /* Frameworks */,
+				5B00AA000000000000000092 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5B00AA000000000000000010 /* Shared */,
+				5B00AA000000000000000016 /* SujudTV */,
+			);
+			name = SujudTV;
+			packageProductDependencies = (
+			);
+			productName = SujudTV;
+			productReference = 5B00AA000000000000000004 /* SujudTV.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -431,6 +498,9 @@
 					};
 					5B00AA000000000000000062 = {
 						CreatedOnToolsVersion = 26.6;
+					};
+					5B00AA000000000000000063 = {
+						CreatedOnToolsVersion = 26.3;
 					};
 				};
 			};
@@ -463,6 +533,7 @@
 				5B00AA000000000000000060 /* SujudWidgetsExtension */,
 				5B00AA000000000000000061 /* SujudWatch */,
 				5B00AA000000000000000062 /* SujudWatchWidgetsExtension */,
+				5B00AA000000000000000063 /* SujudTV */,
 				07A28838306DC3FC00958C16 /* SujudTests */,
 				07A28842306DC3FC00958C16 /* SujudUITests */,
 			);
@@ -506,6 +577,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		5B00AA000000000000000038 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B00AA000000000000000092 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -557,6 +635,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5B00AA000000000000000090 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -572,13 +657,11 @@
 		};
 		5B00AA000000000000000071 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			platformFilter = ios;
 			target = 5B00AA000000000000000060 /* SujudWidgetsExtension */;
 			targetProxy = 5B00AA000000000000000070 /* PBXContainerItemProxy */;
 		};
 		5B00AA000000000000000073 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			platformFilter = ios;
 			target = 5B00AA000000000000000061 /* SujudWatch */;
 			targetProxy = 5B00AA000000000000000072 /* PBXContainerItemProxy */;
 		};
@@ -748,14 +831,14 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,3";
 			};
 			name = Debug;
 		};
@@ -801,14 +884,14 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,3";
 			};
 			name = Release;
 		};
@@ -1113,6 +1196,75 @@
 			};
 			name = Release;
 		};
+		5B00AA00000000000000008A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				CODE_SIGN_ENTITLEMENTS = SujudTV/SujudTV.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 7;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Sujud;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Sujud uses your location to calculate prayer times. Your location stays on your Apple TV.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.omarahmed.sujud;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		5B00AA00000000000000008B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				CODE_SIGN_ENTITLEMENTS = SujudTV/SujudTV.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 7;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Sujud;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Sujud uses your location to calculate prayer times. Your location stays on your Apple TV.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.omarahmed.sujud;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				VALIDATE_PRODUCT = YES;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1175,6 +1327,15 @@
 			buildConfigurations = (
 				5B00AA000000000000000087 /* Debug */,
 				5B00AA000000000000000088 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5B00AA000000000000000089 /* Build configuration list for PBXNativeTarget "SujudTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B00AA00000000000000008A /* Debug */,
+				5B00AA00000000000000008B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

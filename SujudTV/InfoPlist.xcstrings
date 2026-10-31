@@ -1,0 +1,108 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Sujud"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Sujud"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Location permission prompt (Apple TV)",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم سجود موقعك لحساب مواقيت الصلاة. يبقى موقعك على Apple TV."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নামাজের সময় নির্ণয় করতে সুজুদ আপনার অবস্থান ব্যবহার করে। আপনার অবস্থান আপনার Apple TV-তেই থাকে।"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujud verwendet deinen Standort, um die Gebetszeiten zu berechnen. Dein Standort bleibt auf deinem Apple TV."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujud uses your location to calculate prayer times. Your location stays on your Apple TV."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujud usa tu ubicación para calcular los horarios de oración. Tu ubicación se queda en tu Apple TV."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجود از موقعیت شما برای محاسبهٔ اوقات شرعی استفاده می‌کند. موقعیت شما فقط روی Apple TV شما می‌ماند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujud utilise votre position pour calculer les heures de prière. Votre position reste sur votre Apple TV."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujud menggunakan lokasi Anda untuk menghitung waktu salat. Lokasi Anda tetap berada di Apple TV Anda."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujud menggunakan lokasi anda untuk mengira waktu solat. Lokasi anda kekal pada Apple TV anda."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujud использует вашу геопозицию, чтобы рассчитать время намаза. Ваша геопозиция остаётся на вашем Apple TV."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sujud, namaz vakitlerini hesaplamak için konumunuzu kullanır. Konumunuz Apple TV’nizde kalır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجود نماز کے اوقات معلوم کرنے کے لیے آپ کا مقام استعمال کرتا ہے۔ آپ کا مقام آپ کے Apple TV پر ہی رہتا ہے۔"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

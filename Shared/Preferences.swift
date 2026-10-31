@@ -2,8 +2,8 @@
 //  Preferences.swift
 //  Sujud
 //
-//  The calculation settings live in the system Settings app on iOS
-//  (Settings.bundle), in the Settings window on macOS, and are synced
+//  The calculation settings live in the system Settings app on iOS and
+//  tvOS (Settings.bundle), in the Settings window on macOS, and are synced
 //  from the iPhone on watchOS. Apart from them, only the location the
 //  times are calculated for is stored, and only on the device.
 //

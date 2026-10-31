@@ -57,6 +57,35 @@ salah,salat,namaz,muslim,islam,islamic,fajr,dhuhr,asr,maghrib,isha,ramadan,mosqu
 
 **Copyright**: 2026 Omar Ahmed
 
+## Apple TV
+
+**Promotional text** (170 max)
+
+> The countdown to the next prayer, on your TV. Offline, private, and nothing extra.
+
+**Description**
+
+> Prayer times for where you are, and nothing else.
+>
+> Sujud shows the countdown to the next prayer in white on a black screen. Press Select to slide it aside and see today's six times (Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha), and press it again to go back.
+>
+> • Works offline. Every time is calculated on your Apple TV.
+> • No accounts, ads, or tracking. Your location never leaves your Apple TV.
+> • Uses your Apple TV's location, or any city you choose.
+> • Pure black around the countdown, which moves slightly every minute to protect OLED TVs.
+> • Stays on screen instead of the screen saver while it's open.
+> • Follows your Apple TV's language and 12 or 24 hour time.
+>
+> To choose a calculation method, go to Settings › Apps › Sujud. Muslim World League is the default. ISNA, Egypt, Makkah (Umm al-Qura), Karachi, Tehran, Jafari, France, Russia and Singapore are also available, each with Standard or Hanafi Asr.
+>
+> Also on iPhone, iPad, Apple Watch and Mac, with widgets, notifications and a Qibla compass.
+
+**Keywords** (100 max, 97 used): the iPhone's, with `countdown,clock` in place of `compass,widget`, which the TV doesn't have.
+
+```
+salah,salat,namaz,muslim,islam,islamic,fajr,dhuhr,asr,maghrib,isha,ramadan,mosque,countdown,clock
+```
+
 ## App Review Information
 
 Sign-in required: **No**.

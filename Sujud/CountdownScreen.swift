@@ -163,7 +163,7 @@ private struct CountdownView: View {
     /// A different spot within `radius` of the center for each minute,
     /// spread evenly over the circle like the seeds in a sunflower.
     private static func drift(minute: Int, radius: CGFloat) -> CGSize {
-        let n = Double(minute)
+        let n = CGFloat(minute)
         let angle = n * 2.399_963
         let distance = radius * (n * 0.618_034).truncatingRemainder(dividingBy: 1).squareRoot()
         return CGSize(width: distance * cos(angle), height: distance * sin(angle))

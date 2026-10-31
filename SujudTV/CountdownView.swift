@@ -5,6 +5,8 @@
 //  The countdown to the next prayer, white on black and laid out like the
 //  small Next Prayer widget. Pressing Select slides it aside to make room
 //  for today's times, like the medium Prayer Times widget, and back again.
+//  When the city was chosen by hand, swiping down reveals a button to
+//  choose another.
 //
 
 import CoreLocation
@@ -12,50 +14,78 @@ import SwiftUI
 
 struct CountdownView: View {
     let location: CLLocation
+    var chooseCity: (() -> Void)?
     @State private var showsTimes = false
+    @FocusState private var focus: Focus?
 
-    var body: some View {
-        Button {
-            withAnimation(.spring(duration: 0.5, bounce: 0.15)) {
-                showsTimes.toggle()
-            }
-        } label: {
-            display
-        }
-        .buttonStyle(BareButtonStyle())
-        .focusEffectDisabled()
+    private enum Focus {
+        case countdown, chooseCity
     }
 
-    private var display: some View {
-        // Ticks on whole seconds so the countdown never skips a digit.
-        let start = Date(timeIntervalSinceReferenceDate: Date.now.timeIntervalSinceReferenceDate.rounded(.down))
-        return GeometryReader { proxy in
-            TimelineView(.periodic(from: start, by: 1)) { context in
-                let status = Timetable(
-                    latitude: location.coordinate.latitude,
-                    longitude: location.coordinate.longitude
-                ).status(at: context.date)
-                // The widgets' layouts, scaled up from the small widget's
-                // 158 points to about a quarter of the screen.
-                let scale = min(proxy.size.width * 0.25, proxy.size.height * 0.4) / 158
-                let minute = Int(context.date.timeIntervalSinceReferenceDate / 60)
-                HStack(spacing: 16 * scale) {
-                    if let next = status.next {
-                        NextPrayer(next: next, now: context.date, scale: scale)
-                            .frame(width: 145 * scale)
+    /// The strip at the bottom for the Choose City button, matched at the
+    /// top so the countdown stays in the middle of the screen.
+    private static let barHeight: CGFloat = 200
+
+    var body: some View {
+        GeometryReader { proxy in
+            // The widgets' layouts, scaled up from the small widget's
+            // 158 points to about a quarter of the screen.
+            let scale = min(proxy.size.width * 0.25, proxy.size.height * 0.4) / 158
+            let driftRadius = min(proxy.size.width, proxy.size.height) * 0.04
+            VStack(spacing: 0) {
+                Color.clear
+                    .frame(height: Self.barHeight)
+                Button {
+                    withAnimation(.spring(duration: 0.5, bounce: 0.15)) {
+                        showsTimes.toggle()
                     }
-                    if showsTimes {
-                        TodaysTimes(schedule: status.today, scale: scale)
-                            .frame(width: 145 * scale, height: 126 * scale)
-                            .transition(.move(edge: .trailing).combined(with: .opacity))
+                } label: {
+                    countdown(scale: scale, driftRadius: driftRadius)
+                }
+                .buttonStyle(BareButtonStyle())
+                .focusEffectDisabled()
+                .focused($focus, equals: .countdown)
+                ZStack {
+                    // Invisible until focused, so the screen stays black.
+                    if let chooseCity {
+                        Button("Choose City", systemImage: "location", action: chooseCity)
+                            .focused($focus, equals: .chooseCity)
+                            .opacity(focus == .chooseCity ? 1 : 0)
+                            .animation(.easeOut(duration: 0.2), value: focus)
                     }
                 }
-                .offset(Self.drift(minute: minute, radius: min(proxy.size.width, proxy.size.height) * 0.04))
-                .animation(.easeInOut(duration: 2), value: minute)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity)
+                .frame(height: Self.barHeight)
             }
         }
         .ignoresSafeArea()
+        .defaultFocus($focus, .countdown)
+    }
+
+    private func countdown(scale: CGFloat, driftRadius: CGFloat) -> some View {
+        // Ticks on whole seconds so the countdown never skips a digit.
+        let start = Date(timeIntervalSinceReferenceDate: Date.now.timeIntervalSinceReferenceDate.rounded(.down))
+        return TimelineView(.periodic(from: start, by: 1)) { context in
+            let status = Timetable(
+                latitude: location.coordinate.latitude,
+                longitude: location.coordinate.longitude
+            ).status(at: context.date)
+            let minute = Int(context.date.timeIntervalSinceReferenceDate / 60)
+            HStack(spacing: 16 * scale) {
+                if let next = status.next {
+                    NextPrayer(next: next, now: context.date, scale: scale)
+                        .frame(width: 145 * scale)
+                }
+                if showsTimes {
+                    TodaysTimes(schedule: status.today, scale: scale)
+                        .frame(width: 145 * scale, height: 126 * scale)
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                }
+            }
+            .offset(Self.drift(minute: minute, radius: driftRadius))
+            .animation(.easeInOut(duration: 2), value: minute)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
     }
 
     /// A different spot within `radius` of the center for each minute, so

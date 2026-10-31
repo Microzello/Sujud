@@ -16,16 +16,12 @@ struct LocationGate<Content: View>: View {
         if let location = locationService.location {
             content(location)
         } else {
-            #if os(watchOS) || os(tvOS)
+            #if os(watchOS)
             if locationService.access == .denied {
                 ContentUnavailableView {
                     Label("Location Access Needed", systemImage: "location.slash")
                 } description: {
-                    #if os(watchOS)
                     Text("Allow location access, or choose a location in Sujud on your iPhone.")
-                    #else
-                    Text("Allow location access for Sujud in Settings.")
-                    #endif
                 }
             } else {
                 ProgressView("Locating…")

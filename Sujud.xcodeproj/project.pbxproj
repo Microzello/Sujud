@@ -128,7 +128,6 @@
 		5B00AA000000000000000024 /* Exceptions for "SharedUI" folder in "SujudTV" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				LocationGate.swift,
 				LocationService.swift,
 			);
 			target = 5B00AA000000000000000063 /* SujudTV */;
@@ -1260,8 +1259,8 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 3;
-				VALIDATE_PRODUCT = YES;
 				TVOS_DEPLOYMENT_TARGET = 17.0;
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};

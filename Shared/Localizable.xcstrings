@@ -214,73 +214,73 @@
         }
       }
     },
-    "Allow location access for Sujud in Settings." : {
+    "Allow location access for Sujud in Settings, or choose a city." : {
       "comment" : "Shown on Apple TV when location access is denied",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اسمح لسجود بالوصول إلى الموقع في الإعدادات."
+            "value" : "اسمح لسجود بالوصول إلى الموقع في الإعدادات، أو اختر مدينة."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "সেটিংসে সুজুদকে অবস্থানের অনুমতি দিন।"
+            "value" : "সেটিংসে সুজুদকে অবস্থানের অনুমতি দিন, অথবা একটি শহর বেছে নিন।"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erlaube Sujud in den Einstellungen den Zugriff auf deinen Standort."
+            "value" : "Erlaube Sujud in den Einstellungen den Zugriff auf deinen Standort oder wähle eine Stadt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite que Sujud acceda a tu ubicación en Ajustes."
+            "value" : "Permite que Sujud acceda a tu ubicación en Ajustes o elige una ciudad."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "در تنظیمات به سجود اجازهٔ دسترسی به مکان بدهید."
+            "value" : "در تنظیمات به سجود اجازهٔ دسترسی به مکان بدهید یا یک شهر انتخاب کنید."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisez Sujud à accéder à votre position dans Réglages."
+            "value" : "Autorisez Sujud à accéder à votre position dans Réglages ou choisissez une ville."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izinkan Sujud mengakses lokasi di Pengaturan."
+            "value" : "Izinkan Sujud mengakses lokasi di Pengaturan, atau pilih kota."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benarkan Sujud mengakses lokasi dalam Seting."
+            "value" : "Benarkan Sujud mengakses lokasi dalam Seting, atau pilih bandar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешите Sujud доступ к геопозиции в Настройках."
+            "value" : "Разрешите Sujud доступ к геопозиции в Настройках или выберите город."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ayarlar’da Sujud’un konumunuza erişmesine izin verin."
+            "value" : "Ayarlar’da Sujud’un konumunuza erişmesine izin verin veya bir şehir seçin."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "سیٹنگز میں سجود کو مقام تک رسائی کی اجازت دیں۔"
+            "value" : "سیٹنگز میں سجود کو مقام تک رسائی کی اجازت دیں، یا کوئی شہر منتخب کریں۔"
           }
         }
       }
@@ -565,6 +565,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حساب کا طریقہ"
+          }
+        }
+      }
+    },
+    "Choose City" : {
+      "comment" : "Apple TV button that opens a search for the city to calculate prayer times for",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر مدينة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "শহর বেছে নিন"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stadt auswählen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir ciudad"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتخاب شهر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir une ville"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih Kota"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih Bandar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать город"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şehir Seç"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شہر منتخب کریں"
           }
         }
       }
@@ -2340,6 +2411,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جنوب"
+          }
+        }
+      }
+    },
+    "Search for a City" : {
+      "comment" : "Placeholder in the Apple TV city search field",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث عن مدينة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "শহর খুঁজুন"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach einer Stadt suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar una ciudad"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جست‌وجوی شهر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher une ville"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari Kota"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari Bandar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск города"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şehir Ara"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شہر تلاش کریں"
           }
         }
       }

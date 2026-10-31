@@ -42,6 +42,7 @@ Choose **"No, we do not collect data from this app"**. The label then reads **Da
 > • Qibla compass on devices with a compass.
 > • An Apple Watch app and complications.
 > • On the Mac, a full-screen countdown on a black screen.
+> • On Apple TV, the countdown on a black screen, with today's times a click away.
 > • Follows your device's language and 12- or 24-hour time.
 >
 > To choose a calculation method, go to Settings › Apps › Sujud. Muslim World League is the default. ISNA, Egypt, Makkah (Umm al-Qura), Karachi, Tehran, Jafari, France, Russia and Singapore are also available, each with Standard or Hanafi Asr.
@@ -70,6 +71,7 @@ Sign-in required: **No**.
 > • Widgets: Lock Screen (gauge, rectangular, inline) and Home Screen (small, medium, large).
 > • The Apple Watch app includes complications.
 > • Mac: the button at the bottom left of the window (or View › Full-Screen Countdown, ⇧⌘F) turns every display black and shows the countdown to the next prayer, with the pointer hidden. Press any key or click to close it.
+> • Apple TV: Sujud opens to the countdown to the next prayer. Press Select to show today's times beside it, and again to hide them. Location Services are optional: if access is declined, choose Choose City and search for any city with the on-screen keyboard. While a city chosen this way is in use, swipe down on the countdown to reveal Choose City and change it.
 
 ## Screenshots
 
@@ -82,5 +84,6 @@ These are in `Screenshots/`, at the exact sizes App Store Connect asks for, as R
 - iPad 13" Display (2064 × 2752): `iPad 13 - 1 Dark`, `iPad 13 - 2 Light`, `iPad 13 - 3 Map`
 - Apple Watch (416 × 496): `Apple Watch - 1`
 - Mac (2880 × 1800): `Mac - 1`
+- Apple TV (3840 × 2160): `Apple TV - 1` (the countdown), `Apple TV - 2` (with today's times)
 
 The Qibla screen isn't included because the simulator on this Intel Mac draws the 🕋 marker as "?".

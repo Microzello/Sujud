@@ -40,8 +40,10 @@ struct PrayerEntry: TimelineEntry {
 }
 
 struct PrayerTimelineProvider: TimelineProvider {
-    private static let horizon: TimeInterval = 6 * 60 * 60
-    private static let step: TimeInterval = 5 * 60
+    private static let horizon: TimeInterval = 3 * 60 * 60
+    /// The Always-On display shows the countdown in whole minutes from each
+    /// entry, so there's one every minute.
+    private static let step: TimeInterval = 60
 
     func placeholder(in context: Context) -> PrayerEntry {
         .sample
@@ -63,8 +65,8 @@ struct PrayerTimelineProvider: TimelineProvider {
         }
     }
 
-    /// An entry every few minutes to advance the gauges, plus one at each
-    /// prayer time so countdowns switch exactly on time.
+    /// An entry every minute, for the gauges and the Always-On countdown,
+    /// plus one at each prayer time so countdowns switch exactly on time.
     private static func timeline() async -> Timeline<PrayerEntry> {
         guard let location = await WidgetLocation.current() else {
             return Timeline(entries: [.needsLocation], policy: .after(.now.addingTimeInterval(30 * 60)))

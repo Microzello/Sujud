@@ -53,12 +53,15 @@ struct PrayerTimesView: View {
     private func content(timetable: Timetable, now: Date) -> some View {
         let status = timetable.status(at: now)
         #if os(watchOS)
-        ScrollView {
-            VStack(spacing: 8) {
-                NextPrayerHeader(next: status.next, now: now)
-                PrayerTable(schedule: status.today, current: status.current?.prayer)
-            }
-            .scenePadding(.horizontal)
+        let page = VStack(spacing: 8) {
+            NextPrayerHeader(next: status.next, now: now)
+            PrayerTable(schedule: status.today, current: status.current?.prayer)
+        }
+        .scenePadding(.horizontal)
+        // One screen under the clock, scrolling only if it doesn't fit.
+        ViewThatFits(in: .vertical) {
+            page.frame(maxHeight: .infinity, alignment: .top)
+            ScrollView { page }
         }
         #else
         let upcoming = timetable.upcoming(after: now)

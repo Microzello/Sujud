@@ -1,6 +1,10 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ %@" : {
+      "comment" : "Countdown to the next prayer where there's no room for \"in\", e.g. \"Maghrib 1:23:45\"",
+      "shouldTranslate" : false
+    },
     "%@ in %@" : {
       "comment" : "Countdown to the next prayer, e.g. \"Maghrib in 1:23:45\"",
       "localizations" : {

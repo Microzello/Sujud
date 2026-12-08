@@ -34,14 +34,17 @@ struct SujudWatchApp: App {
 
 struct WatchContentView: View {
     var body: some View {
-        if LocationService.hasCompass {
-            TabView {
+        // Keeps the clock in a bar of its own, above the pages.
+        NavigationStack {
+            if LocationService.hasCompass {
+                TabView {
+                    LocationGate { PrayerTimesView(location: $0) }
+                    LocationGate { QiblaView(location: $0) }
+                }
+                .tabViewStyle(.verticalPage)
+            } else {
                 LocationGate { PrayerTimesView(location: $0) }
-                LocationGate { QiblaView(location: $0) }
             }
-            .tabViewStyle(.verticalPage)
-        } else {
-            LocationGate { PrayerTimesView(location: $0) }
         }
     }
 }

@@ -29,10 +29,12 @@ struct NextPrayerWidget: Widget {
 
 struct NextPrayerWidgetView: View {
     @Environment(\.widgetFamily) private var family
+    @Environment(\.isLuminanceReduced) private var isLuminanceReduced
     let entry: PrayerEntry
 
     var body: some View {
         if let next = entry.next {
+            let countdown = Text(countdownTo: next.date, from: entry.date, isLuminanceReduced: isLuminanceReduced)
             switch family {
             case .accessoryCircular:
                 // A ring that fills from the last prayer to the next.
@@ -40,7 +42,7 @@ struct NextPrayerWidgetView: View {
                     Text(next.prayer.shortName)
                 } currentValueLabel: {
                     // Narrow enough for "12:00:00" inside the ring; timers don't shrink to fit.
-                    Text(next.date, style: .timer)
+                    countdown
                         .font(.system(size: 11, weight: .semibold))
                         .fontWidth(.compressed)
                         .monospacedDigit()
@@ -48,10 +50,14 @@ struct NextPrayerWidgetView: View {
                 }
                 .gaugeStyle(.accessoryCircular)
             case .accessoryInline:
-                NextPrayerStatus(next: next)
+                // Some watch faces leave less room at the top than the bottom.
+                ViewThatFits {
+                    NextPrayerStatus(next: next, now: entry.date)
+                    NextPrayerStatus(next: next, now: entry.date, isShort: true)
+                }
             #if os(watchOS)
             case .accessoryCorner:
-                Text(next.date, style: .timer)
+                countdown
                     .monospacedDigit()
                     .widgetCurvesContent()
                     .widgetLabel {
@@ -59,22 +65,26 @@ struct NextPrayerWidgetView: View {
                     }
             #else
             case .systemSmall:
-                NextPrayerHomeView(next: next)
+                NextPrayerHomeView(next: next, now: entry.date)
             case .systemLarge:
-                NextPrayerHomeView(next: next, isLarge: true)
+                NextPrayerHomeView(next: next, now: entry.date, isLarge: true)
             #endif
             default:
+                // Laid out like the Clock app's World Clock widget: the name
+                // and time on one line, and the countdown large below.
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(next.prayer.localizedName)
-                        .font(.system(size: 19, weight: .semibold))
-                        .widgetAccentable()
-                    Text(next.date, style: .timer)
-                        .font(.title3.weight(.semibold))
+                    HStack(alignment: .firstTextBaseline, spacing: 5) {
+                        Text(next.prayer.localizedName)
+                            .widgetAccentable()
+                        Text(next.date, format: .dateTime.hour().minute())
+                    }
+                    .font(.headline)
+                    .minimumScaleFactor(0.7)
+                    countdown
+                        .font(.title3)
                         .monospacedDigit()
-                    Text(next.date, format: .dateTime.hour().minute())
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                 }
+                .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         } else {

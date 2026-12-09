@@ -26,16 +26,35 @@ extension Text {
 
 /// "Maghrib in 01:23:45", counting down live.
 struct NextPrayerStatus: View {
+    /// Shorter forms, for where there's less room.
+    enum Form {
+        /// "Maghrib in 01:23:45"
+        case full
+        /// "Maghrib 01:23:45"
+        case withoutIn
+        /// "Mgrb 01:23:45"
+        case shortName
+        /// "01:23:45"
+        case countdownOnly
+    }
+
     let next: PrayerEvent
     let now: Date
-    /// "Maghrib 01:23:45", for where there's no room for "in".
-    var isShort = false
+    var form = Form.full
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     var body: some View {
+        text.monospacedDigit()
+    }
+
+    private var text: Text {
         let countdown = Text(countdownTo: next.date, from: now, isLuminanceReduced: isLuminanceReduced)
-        (isShort ? Text("\(next.prayer.localizedName) \(countdown)") : Text("\(next.prayer.localizedName) in \(countdown)"))
-            .monospacedDigit()
+        return switch form {
+        case .full: Text("\(next.prayer.localizedName) in \(countdown)")
+        case .withoutIn: Text("\(next.prayer.localizedName) \(countdown)")
+        case .shortName: Text("\(next.prayer.shortName) \(countdown)")
+        case .countdownOnly: countdown
+        }
     }
 }
 

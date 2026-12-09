@@ -50,10 +50,13 @@ struct NextPrayerWidgetView: View {
                 }
                 .gaugeStyle(.accessoryCircular)
             case .accessoryInline:
-                // Some watch faces leave less room at the top than the bottom.
+                // Some watch faces leave less room at the top than the
+                // bottom; the Solar face's top only fits the countdown.
                 ViewThatFits {
                     NextPrayerStatus(next: next, now: entry.date)
-                    NextPrayerStatus(next: next, now: entry.date, isShort: true)
+                    NextPrayerStatus(next: next, now: entry.date, form: .withoutIn)
+                    NextPrayerStatus(next: next, now: entry.date, form: .shortName)
+                    NextPrayerStatus(next: next, now: entry.date, form: .countdownOnly)
                 }
             #if os(watchOS)
             case .accessoryCorner:

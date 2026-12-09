@@ -25,7 +25,9 @@ enum WidgetLocation {
         #if os(iOS)
         manager.isAuthorizedForWidgetUpdates
         #else
-        manager.authorizationStatus == .authorizedWhenInUse || manager.authorizationStatus == .authorizedAlways
+        // Complications never get live updates; waiting for one used up
+        // the time watchOS allows for a reload.
+        false
         #endif
     }
 

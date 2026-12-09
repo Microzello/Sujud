@@ -82,9 +82,11 @@ struct NextPrayerWidgetView: View {
                     NextPrayerTitle(next: next)
                         .font(.headline)
                         .minimumScaleFactor(0.7)
+                    // "00:54:26" is wider than the World Clock's "04:32".
                     countdown
                         .font(.title3)
                         .monospacedDigit()
+                        .minimumScaleFactor(0.6)
                 }
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -125,6 +127,7 @@ struct NextPrayerRectangularView: View {
                 countdown
                     .font(.system(size: size, weight: .regular))
                     .monospacedDigit()
+                    .minimumScaleFactor(0.6)
             }
             .lineLimit(1)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

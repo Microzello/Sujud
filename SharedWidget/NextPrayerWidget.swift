@@ -45,7 +45,6 @@ struct NextPrayerWidgetView: View {
                     countdown
                         .font(.system(size: 11, weight: .semibold))
                         .fontWidth(.compressed)
-                        .monospacedDigit()
                         .multilineTextAlignment(.center)
                 }
                 .gaugeStyle(.accessoryCircular)
@@ -61,7 +60,6 @@ struct NextPrayerWidgetView: View {
             #if os(watchOS)
             case .accessoryCorner:
                 countdown
-                    .monospacedDigit()
                     .widgetCurvesContent()
                     .widgetLabel {
                         Text(next.prayer.localizedName)
@@ -82,10 +80,9 @@ struct NextPrayerWidgetView: View {
                     NextPrayerTitle(next: next)
                         .font(.headline)
                         .minimumScaleFactor(0.7)
-                    // "00:54:26" is wider than the World Clock's "04:32".
+                    // "0:54:26" is wider than the World Clock's "04:32".
                     countdown
                         .font(.title3)
-                        .monospacedDigit()
                         .minimumScaleFactor(0.6)
                 }
                 .lineLimit(1)
@@ -116,7 +113,7 @@ struct NextPrayerRectangularView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            // Two lines down, and "00:00:00" across.
+            // Two lines down, and "0:00:00" across with room to spare.
             let size = min(proxy.size.height * 0.48, proxy.size.width / 4.4)
             VStack(alignment: .leading, spacing: -size * 0.08) {
                 NextPrayerTitle(next: next)
@@ -126,7 +123,6 @@ struct NextPrayerRectangularView: View {
                 // otherwise make complication text bold.
                 countdown
                     .font(.system(size: size, weight: .regular))
-                    .monospacedDigit()
                     .minimumScaleFactor(0.6)
             }
             .lineLimit(1)

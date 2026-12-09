@@ -6,16 +6,16 @@
 import Foundation
 
 nonisolated enum Countdown {
-    /// Always with two digits for the hours, so it reads as a countdown.
-    private static let pattern = Duration.TimeFormatStyle.Pattern.hourMinuteSecond(padHourToLength: 2)
+    /// Always with the hours, so it reads as a countdown.
+    private static let pattern = Duration.TimeFormatStyle.Pattern.hourMinuteSecond
 
-    /// "00:54:26", rounded up so it reaches 00:00:00 exactly on time.
+    /// "0:54:26", rounded up so it reaches 0:00:00 exactly on time.
     static func string(from now: Date, to date: Date) -> String {
         let seconds = max(Int(date.timeIntervalSince(now).rounded(.up)), 0)
         return Duration.seconds(seconds).formatted(.time(pattern: pattern))
     }
 
-    /// "00:46:--": the countdown through the minute that starts at `now`,
+    /// "0:46:--": the countdown through the minute that starts at `now`,
     /// with dashes for the seconds. For the Always-On display, where widgets
     /// update once a minute and a ticking timer would be written out as
     /// "46 minutes" instead.
@@ -29,16 +29,21 @@ nonisolated enum Countdown {
         return String(string.characters)
     }
 
-    /// The zeros a widget's live timer leaves out in the minute that starts
-    /// at `now`: "00:" before "54:26", "00:0" before "4:05", "0" before
-    /// "1:23:45". The timeline has an entry every minute, so this changes in
-    /// time with the timer.
-    static func timerPadding(from now: Date, to date: Date) -> String {
+    /// How a widget shows the countdown through the minute that starts at
+    /// `now`: `padding`, then a live timer counting down to `timerDate`.
+    /// The timer leaves out leading zeros, so `padding` adds them: "0:"
+    /// before "54:26", "0:0" before "4:05". From 10 hours the timer counts
+    /// the hours past 10, after a "1", so the 1 needn't be as wide as the
+    /// timer's fixed-width digits. The timeline has an entry every minute,
+    /// so this changes in time with the timer.
+    static func live(from now: Date, to date: Date) -> (padding: String, timerDate: Date) {
         let seconds = secondsShown(from: now, to: date)
+        let tens = seconds >= 36000 ? 36000 : 0
+        let shown = seconds - tens
         let full = Duration.seconds(seconds).formatted(.time(pattern: pattern))
-        let timer = Duration.seconds(seconds).formatted(.time(pattern: seconds >= 3600 ? .hourMinuteSecond : .minuteSecond))
-        guard full.hasSuffix(timer) else { return "" }
-        return String(full.dropLast(timer.count))
+        let timer = Duration.seconds(shown).formatted(.time(pattern: shown >= 3600 ? .hourMinuteSecond : .minuteSecond))
+        guard full.hasSuffix(timer) else { return ("", date) }
+        return (String(full.dropLast(timer.count)), date.addingTimeInterval(-TimeInterval(tens)))
     }
 
     /// The most a countdown shows through the minute that starts at `now`:

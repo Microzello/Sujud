@@ -9,32 +9,33 @@ import SwiftUI
 import WidgetKit
 
 extension Text {
-    /// Counts down to `date` every second as "00:54:26", or once a minute as
-    /// "00:46:--" on the Always-On display, where widgets can't update every
+    /// Counts down to `date` every second as "0:54:26", or once a minute as
+    /// "0:46:--" on the Always-On display, where widgets can't update every
     /// second and the system would otherwise write the timer out as
-    /// "46 minutes". `now` is the timeline entry's date.
+    /// "46 minutes". `now` is the timeline entry's date. Only the ticking
+    /// digits are fixed-width, so callers shouldn't add `monospacedDigit()`.
     init(countdownTo date: Date, from now: Date, isLuminanceReduced: Bool) {
         if isLuminanceReduced {
             self.init(verbatim: Countdown.minutesString(from: now, to: date))
         } else {
-            // The timer itself leaves out leading zeros, as in "54:26".
-            let padding = Text(verbatim: Countdown.timerPadding(from: now, to: date))
-            self.init("\(padding)\(Text(date, style: .timer))")
+            let live = Countdown.live(from: now, to: date)
+            let timer = Text(live.timerDate, style: .timer).monospacedDigit()
+            self.init("\(Text(verbatim: live.padding))\(timer)")
         }
     }
 }
 
-/// "Maghrib in 01:23:45", counting down live.
+/// "Maghrib in 1:23:45", counting down live.
 struct NextPrayerStatus: View {
     /// Shorter forms, for where there's less room.
     enum Form {
-        /// "Maghrib in 01:23:45"
+        /// "Maghrib in 1:23:45"
         case full
-        /// "Maghrib 01:23:45"
+        /// "Maghrib 1:23:45"
         case withoutIn
-        /// "Mgrb 01:23:45"
+        /// "Mgrb 1:23:45"
         case shortName
-        /// "01:23:45"
+        /// "1:23:45"
         case countdownOnly
     }
 
@@ -44,7 +45,7 @@ struct NextPrayerStatus: View {
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     var body: some View {
-        text.monospacedDigit()
+        text
     }
 
     private var text: Text {
@@ -92,8 +93,7 @@ struct NextPrayerHomeView: View {
                 .font(.system(size: isLarge ? 64 : 34, weight: .bold))
                 .widgetAccentable()
             Text("in \(Text(countdownTo: next.date, from: now, isLuminanceReduced: isLuminanceReduced))")
-                .font(.system(size: isLarge ? 44 : 22, weight: .semibold))
-                .monospacedDigit()
+                .font(.system(size: isLarge ? 44 : 24, weight: .semibold))
             Text("at \(next.date, format: .dateTime.hour().minute())")
                 .font(.system(size: isLarge ? 32 : 18))
                 .foregroundStyle(.secondary)

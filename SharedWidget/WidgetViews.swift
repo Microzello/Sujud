@@ -9,36 +9,54 @@ import SwiftUI
 import WidgetKit
 
 extension Text {
-    /// Counts down to `date` every second, or once a minute as "46:--" on the
-    /// Always-On display, where widgets can't update every second and the
-    /// system would otherwise write the timer out as "46 minutes".
+    /// Counts down to `date` every second as "00:54:26", or once a minute as
+    /// "00:46:--" on the Always-On display, where widgets can't update every
+    /// second and the system would otherwise write the timer out as
+    /// "46 minutes". `now` is the timeline entry's date.
     init(countdownTo date: Date, from now: Date, isLuminanceReduced: Bool) {
         if isLuminanceReduced {
             self.init(verbatim: Countdown.minutesString(from: now, to: date))
         } else {
-            self.init(date, style: .timer)
+            // The timer itself leaves out leading zeros, as in "54:26".
+            let padding = Text(verbatim: Countdown.timerPadding(from: now, to: date))
+            self.init("\(padding)\(Text(date, style: .timer))")
         }
     }
 }
 
-/// "Maghrib in 1:23:45", counting down live.
+/// "Maghrib in 01:23:45", counting down live.
 struct NextPrayerStatus: View {
     let next: PrayerEvent
     let now: Date
-    /// "Maghrib 1:23:45", for where there's no room for "in".
+    /// "Maghrib 01:23:45", for where there's no room for "in".
     var isShort = false
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     var body: some View {
         let countdown = Text(countdownTo: next.date, from: now, isLuminanceReduced: isLuminanceReduced)
-        Group {
-            if isShort {
-                Text("\(next.prayer.localizedName) \(countdown)")
-            } else {
-                Text("\(next.prayer.localizedName) in \(countdown)")
-            }
+        (isShort ? Text("\(next.prayer.localizedName) \(countdown)") : Text("\(next.prayer.localizedName) in \(countdown)"))
+            .monospacedDigit()
+    }
+}
+
+/// "Isha at 18:17", or "Isha 18:17" where there's no room for "at".
+struct NextPrayerTitle: View {
+    let next: PrayerEvent
+
+    var body: some View {
+        let time = Text(next.date, format: .dateTime.hour().minute())
+        ViewThatFits(in: .horizontal) {
+            line(Text("at \(time)"))
+            line(time)
         }
-        .monospacedDigit()
+    }
+
+    private func line(_ time: Text) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Text(next.prayer.localizedName)
+                .widgetAccentable()
+            time
+        }
     }
 }
 
@@ -55,7 +73,7 @@ struct NextPrayerHomeView: View {
                 .font(.system(size: isLarge ? 64 : 34, weight: .bold))
                 .widgetAccentable()
             Text("in \(Text(countdownTo: next.date, from: now, isLuminanceReduced: isLuminanceReduced))")
-                .font(.system(size: isLarge ? 44 : 24, weight: .semibold))
+                .font(.system(size: isLarge ? 44 : 22, weight: .semibold))
                 .monospacedDigit()
             Text("at \(next.date, format: .dateTime.hour().minute())")
                 .font(.system(size: isLarge ? 32 : 18))

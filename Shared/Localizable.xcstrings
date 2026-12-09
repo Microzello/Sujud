@@ -147,6 +147,10 @@
         }
       }
     },
+    "%@%@" : {
+      "comment" : "A countdown's leading zeros and the live timer, e.g. \"00:\" and \"54:26\"",
+      "shouldTranslate" : false
+    },
     "%@, tomorrow" : {
       "comment" : "Countdown to a prayer that comes around tomorrow, e.g. \"20:12:05, tomorrow\"",
       "localizations" : {

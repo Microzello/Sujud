@@ -72,20 +72,20 @@ struct NextPrayerWidgetView: View {
             default:
                 // Laid out like the Clock app's World Clock widget: the name
                 // and time on one line, and the countdown large below.
+                #if os(watchOS)
+                NextPrayerRectangularView(next: next, countdown: countdown)
+                #else
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack(alignment: .firstTextBaseline, spacing: 5) {
-                        Text(next.prayer.localizedName)
-                            .widgetAccentable()
-                        Text(next.date, format: .dateTime.hour().minute())
-                    }
-                    .font(.headline)
-                    .minimumScaleFactor(0.7)
+                    NextPrayerTitle(next: next)
+                        .font(.headline)
+                        .minimumScaleFactor(0.7)
                     countdown
                         .font(.title3)
                         .monospacedDigit()
                 }
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
+                #endif
             }
         } else {
             switch family {
@@ -100,6 +100,35 @@ struct NextPrayerWidgetView: View {
         }
     }
 }
+
+#if os(watchOS)
+/// The rectangular complication, sized from its slot. Text styles don't
+/// suit it: Modular Ultra makes `.title3` so large that the countdown
+/// crowds out the name.
+struct NextPrayerRectangularView: View {
+    let next: PrayerEvent
+    let countdown: Text
+
+    var body: some View {
+        GeometryReader { proxy in
+            // Two lines down, and "00:00:00" across.
+            let size = min(proxy.size.height * 0.48, proxy.size.width / 4.4)
+            VStack(alignment: .leading, spacing: -size * 0.08) {
+                NextPrayerTitle(next: next)
+                    .font(.system(size: size * 0.56, weight: .semibold))
+                    .minimumScaleFactor(0.7)
+                // The weight is explicit: faces such as Modular Ultra
+                // otherwise make complication text bold.
+                countdown
+                    .font(.system(size: size, weight: .regular))
+                    .monospacedDigit()
+            }
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        }
+    }
+}
+#endif
 
 #if os(iOS)
 #Preview("Small", as: .systemSmall) {

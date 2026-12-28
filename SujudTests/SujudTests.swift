@@ -5,6 +5,7 @@
 //  Created by Omar on 2026-09-30.
 //
 
+import CoreGraphics
 import Foundation
 import Testing
 @testable import Sujud
@@ -160,5 +161,33 @@ struct TimeFormattingTests {
         let locale = Locale(identifier: "en_GB")
         #expect(TimeFormatting.hourMinute(morning, locale: locale, timeZone: utc) == "05:39")
         #expect(TimeFormatting.dayPeriod(morning, locale: locale, timeZone: utc) == nil)
+    }
+}
+
+struct FoldLayoutTests {
+    /// iPhone Duo's inner display, without the bars.
+    private let upright = CGSize(width: 669, height: 786)
+    private let landscape = CGSize(width: 867, height: 635)
+
+    @Test func usesEverythingWithoutAFold() {
+        #expect(FoldLayout.area(in: upright, clearOf: nil) == CGRect(origin: .zero, size: upright))
+    }
+
+    @Test func staysOnTheTallerSideOfALevelFold() {
+        let fold = CGRect(x: 0, y: 374, width: 669, height: 40)
+        #expect(FoldLayout.area(in: upright, clearOf: fold) == CGRect(x: 0, y: 0, width: 669, height: 374))
+    }
+
+    @Test func staysOnTheWiderSideOfAnUprightFold() {
+        let fold = CGRect(x: 456, y: 0, width: 40, height: 635)
+        #expect(FoldLayout.area(in: landscape, clearOf: fold) == CGRect(x: 0, y: 0, width: 456, height: 635))
+        // Mirrored, as in right-to-left languages.
+        let mirrored = CGRect(x: 371, y: 0, width: 40, height: 635)
+        #expect(FoldLayout.area(in: landscape, clearOf: mirrored) == CGRect(x: 411, y: 0, width: 456, height: 635))
+    }
+
+    @Test func ignoresAFoldOutsideTheView() {
+        let fold = CGRect(x: 900, y: 0, width: 40, height: 635)
+        #expect(FoldLayout.area(in: landscape, clearOf: fold) == CGRect(origin: .zero, size: landscape))
     }
 }

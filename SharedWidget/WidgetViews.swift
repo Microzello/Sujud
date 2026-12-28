@@ -170,6 +170,10 @@ extension ShapeStyle where Self == Color {
     static var widgetBackground: Color {
         #if os(iOS)
         Color(uiColor: .systemBackground)
+        #elseif os(macOS)
+        Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? .black : .white
+        })
         #else
         .black
         #endif

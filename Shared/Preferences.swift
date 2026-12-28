@@ -12,7 +12,12 @@ import CoreLocation
 import Foundation
 
 nonisolated enum Preferences {
+    #if os(macOS)
+    /// Groups named after the team need no provisioning profile on the Mac.
+    static let appGroup = "3T656WBX2L.com.omarahmed.sujud"
+    #else
     static let appGroup = "group.com.omarahmed.sujud"
+    #endif
     static let methodKey = "calculationMethod"
     static let asrKey = "asrMethod"
     static let latitudeKey = "latitude"
@@ -23,13 +28,22 @@ nonisolated enum Preferences {
 
     /// Shared with widgets through the app group. Settings.bundle writes
     /// here via its `ApplicationGroupContainerIdentifier`.
+    #if os(macOS)
+    static let store: UserDefaults = {
+        guard let group = UserDefaults(suiteName: appGroup) else { return .standard }
+        // Before it had widgets, the Mac app kept these to itself.
+        for key in [methodKey, asrKey, latitudeKey, longitudeKey] where group.object(forKey: key) == nil {
+            if let value = UserDefaults.standard.object(forKey: key) {
+                group.set(value, forKey: key)
+            }
+        }
+        return group
+    }()
+    #else
     static var store: UserDefaults {
-        #if os(macOS)
-        .standard
-        #else
         UserDefaults(suiteName: appGroup) ?? .standard
-        #endif
     }
+    #endif
 
     static var method: CalculationMethod {
         value(forKey: methodKey).flatMap(CalculationMethod.init(rawValue:)) ?? .default

@@ -2,10 +2,11 @@
 //  PrayerTimesWidget.swift
 //  Sujud
 //
-//  All six times on the Home Screen, with the next prayer's countdown.
+//  All six times on the Home Screen or the Mac's desktop, with the next
+//  prayer's countdown.
 //
 
-#if os(iOS)
+#if os(iOS) || os(macOS)
 import SwiftUI
 import WidgetKit
 

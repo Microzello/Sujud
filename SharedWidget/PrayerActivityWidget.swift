@@ -35,16 +35,61 @@ struct PrayerActivityWidget: Widget {
                         .multilineTextAlignment(.center)
                 }
             } compactLeading: {
-                Text(prayer.shortName)
+                IslandWidthReader { isLimited in
+                    if isLimited {
+                        Text(prayer.shortName)
+                            .font(.system(size: 12, weight: .semibold))
+                            .fontWidth(.condensed)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
+                    } else {
+                        Text(prayer.shortName)
+                    }
+                }
             } compactTrailing: {
-                PrayerActivityCountdown(attributes: attributes)
-                    .multilineTextAlignment(.trailing)
-                    .frame(maxWidth: 64)
+                IslandWidthReader { isLimited in
+                    if isLimited {
+                        PrayerActivityCountdown(attributes: attributes)
+                            .font(.system(size: 11, weight: .semibold))
+                            .fontWidth(.compressed)
+                            .multilineTextAlignment(.center)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
+                    } else {
+                        PrayerActivityCountdown(attributes: attributes)
+                            .multilineTextAlignment(.trailing)
+                            .frame(maxWidth: 64)
+                    }
+                }
             } minimal: {
                 Text(prayer.shortName)
                     .font(.caption2)
                     .minimumScaleFactor(0.5)
             }
+        }
+    }
+}
+
+/// Tells `content` whether the Dynamic Island is too narrow for the usual
+/// compact layout, as it is on iPhone Duo and on its side.
+private struct IslandWidthReader<Content: View>: View {
+    @ViewBuilder let content: (Bool) -> Content
+
+    var body: some View {
+        if #available(iOS 27.0, *) {
+            Reader(content: content)
+        } else {
+            content(false)
+        }
+    }
+
+    @available(iOS 27.0, *)
+    private struct Reader: View {
+        @Environment(\.isDynamicIslandLimitedInWidth) private var isLimited
+        let content: (Bool) -> Content
+
+        var body: some View {
+            content(isLimited)
         }
     }
 }

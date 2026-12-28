@@ -37,9 +37,9 @@ Choose **"No, we do not collect data from this app"**. The label then reads **Da
 > • Every time is calculated on your device, even offline.
 > • No accounts, ads, or tracking. Your location stays on your devices.
 > • A notification at each prayer time.
-> • Widgets for the Home Screen and Lock Screen.
+> • Widgets for the Home Screen, Lock Screen and the Mac's desktop.
 > • Tap a prayer to follow its countdown in a Live Activity.
-> • Qibla compass on devices with a compass.
+> • Qibla compass on devices with a compass, beside the prayer times on iPad and an open iPhone Duo.
 > • An Apple Watch app and complications.
 > • On the Mac, a full-screen countdown on a black screen.
 > • On Apple TV, the countdown on a black screen, with today's times a click away.
@@ -56,6 +56,14 @@ salah,salat,namaz,muslim,islam,islamic,fajr,dhuhr,asr,maghrib,isha,ramadan,mosqu
 **Support URL**: https://github.com/Microzello/Sujud
 
 **Copyright**: 2026 Omar Ahmed
+
+## What's New in 1.1
+
+> • Made for iPhone Duo. Open it, turn it on its side, and the prayer times and the Qibla compass are next to each other. iPad does the same.
+> • Widgets on the Mac.
+> • Liquid Glass buttons on the Mac.
+> • All six prayers fit on one Apple Watch screen.
+> • iPhone stays upright.
 
 ## Apple TV
 
@@ -92,12 +100,13 @@ Sign-in required: **No**.
 
 **Notes**
 
-> Sujud has no account. Location Services are optional. On first launch Sujud opens a map and asks for location access. If access is allowed, it uses the current location and closes the map. If access is denied, move the map so the pin is on any place and tap the checkmark (top right). The map button at the bottom right of the tab bar (bottom right of the window on Mac) changes the location later. The location button at the top left of the map uses the current location. Prayer times, widgets, notifications and the Qibla compass all work with a location chosen on the map.
+> Sujud has no account. Location Services are optional. On first launch Sujud opens a map and asks for location access. If access is allowed, it uses the current location and closes the map. If access is denied, move the map so the pin is on any place and tap the checkmark (top right). The pin button at the bottom right, beside the tab bar (bottom right of the window on Mac), changes the location later. The location button at the top left of the map uses the current location. Prayer times, widgets, notifications and the Qibla compass all work with a location chosen on the map.
 >
 > • The calculation method is in the Settings app under Apps › Sujud. On the Mac it is in Sujud › Settings.
 > • Tap any prayer in the list to start a Live Activity countdown on the Lock Screen and in the Dynamic Island.
 > • The Qibla tab appears only on devices with a compass.
-> • Widgets: Lock Screen (gauge, rectangular, inline) and Home Screen (small, medium, large).
+> • Widgets: Lock Screen (gauge, rectangular, inline), Home Screen and Mac desktop (small, medium, large).
+> • iPhone Duo and iPad: on their side, the prayer times and the Qibla compass are shown side by side.
 > • The Apple Watch app includes complications.
 > • Mac: the button at the bottom left of the window (or View › Full-Screen Countdown, ⇧⌘F) turns every display black and shows the countdown to the next prayer, with the pointer hidden. Press any key or click to close it.
 > • Apple TV: Sujud opens to the countdown to the next prayer. Press Select to show today's times beside it, and again to hide them. Location Services are optional: if access is declined, choose Choose City and search for any city with the on-screen keyboard. While a city chosen this way is in use, swipe down on the countdown to reveal Choose City and change it.
@@ -106,13 +115,14 @@ Sign-in required: **No**.
 
 These are in `Screenshots/`, at the exact sizes App Store Connect asks for, as RGB PNGs with no alpha channel. Drag each set into its slot in order:
 
-- iPhone with Dynamic Island, medium display (1206 × 2622): `iPhone 6.3 - 1 Dark`, `iPhone 6.3 - 2 Light`, `iPhone 6.3 - 3 Map`, `iPhone 6.3 - 4 Widgets`, `iPhone 6.3 - 5 Settings`
-- If App Store Connect asks for a large display instead, the same five are in `iPhone 6.9` (1320 × 2868), the original simulator size
+- iPhone with Dynamic Island, medium display (1206 × 2622), required: `iPhone 6.3 - 1 Dark`, `2 Light`, `3 Qibla`, `4 Map`, `5 Widgets`, `6 Settings`
+- iPhone with Dynamic Island, large display (1320 × 2868), optional: the same six in `iPhone 6.9`
+- iPhone Duo, inner display (2853 × 2007): `iPhone Duo - 1 Open Dark`, `2 Open Light`, `3 Open Map`; outer display (1398 × 2034): `iPhone Duo - 4 Closed Dark`, `5 Closed Qibla`. Required from April 2027, and until then they add the iPhone Duo badge to the product page
 
-`4 Widgets` is two simulator screenshots taken seconds apart, split by a black bar: the bottom half of the Lock Screen (the Live Activity and the Lock Screen widgets) above the top half of the Today View (the medium widget, and the Live Activity in the Dynamic Island). The Lock Screen's "Swipe up to open" hint is painted out.
-- iPad 13" Display (2064 × 2752): `iPad 13 - 1 Dark`, `iPad 13 - 2 Light`, `iPad 13 - 3 Map`
+`5 Widgets` is two simulator screenshots taken seconds apart, split by a black bar: the bottom half of the Lock Screen (the Live Activity and the Lock Screen widgets) above the top half of the Today View (the medium widget, and the Live Activity in the Dynamic Island). The Lock Screen's "Swipe up to open" hint is painted out.
+- iPad 13" Display (2752 × 2064), required: `iPad 13 - 1 Dark`, `iPad 13 - 2 Light`, `iPad 13 - 3 Map`
 - Apple Watch (416 × 496): `Apple Watch - 1`
-- Mac (2880 × 1800): `Mac - 1`
+- Mac (2880 × 1800): `Mac - 1 Dark`, `Mac - 2 Light`
 - Apple TV (3840 × 2160): `Apple TV - 1` (the countdown), `Apple TV - 2` (with today's times)
 
-The Qibla screen isn't included because the simulator on this Intel Mac draws the 🕋 marker as "?".
+Apple scales these down for smaller iPhones and iPads. The sizes are from [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/), checked in December 2026.

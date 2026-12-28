@@ -72,8 +72,8 @@ struct SujudApp: App {
         PrayerLiveActivity.endFinished()
         WatchSync.shared.activate()
         WatchSync.shared.push()
-        WidgetCenter.shared.reloadAllTimelines()
         #endif
+        WidgetCenter.shared.reloadAllTimelines()
         rescheduleNotifications()
     }
 

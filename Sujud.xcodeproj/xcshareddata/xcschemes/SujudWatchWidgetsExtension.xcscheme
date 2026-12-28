@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "2630"
+   LastUpgradeVersion = "2730"
    version = "2.0">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -76,7 +76,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5B00AA000000000000000062"
             BuildableName = "SujudWatchWidgetsExtension.appex"
-            BlueprintName = "SujudWatchWidgetsExtension"
             ReferencedContainer = "container:Sujud.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -119,7 +118,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5B00AA000000000000000062"
             BuildableName = "SujudWatchWidgetsExtension.appex"
-            BlueprintName = "SujudWatchWidgetsExtension"
             ReferencedContainer = "container:Sujud.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

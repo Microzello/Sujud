@@ -5,6 +5,7 @@
 //  Shows where a Live Activity went: the tapped prayer lights up, turns
 //  into a pill like the Dynamic Island's with the prayer and its countdown,
 //  and flies up into the island, or off the top on iPhones without one.
+//  iPhone Duo's island is in the corner, with the status bar beside it.
 //
 
 #if os(iOS)
@@ -19,6 +20,13 @@ struct LiveActivityFlight: Identifiable {
     let countdown: String
 }
 
+/// The flight under way, if any. The list starts it and `ContentView` draws
+/// it, over everything, since the list may only have half of the screen.
+@Observable
+final class FlightDeck {
+    var flight: LiveActivityFlight?
+}
+
 struct LiveActivityFlightView: View {
     let flight: LiveActivityFlight
     let onFinish: () -> Void
@@ -28,7 +36,8 @@ struct LiveActivityFlightView: View {
     private enum Phase {
         /// A highlight over the tapped row.
         case lifted
-        /// A pill over the Dynamic Island, showing the countdown.
+        /// A pill over the Dynamic Island, showing the countdown. Beside
+        /// it on iPhone Duo.
         case docked
         /// Faded out: into the island, or where it started with Reduce Motion on.
         case gone
@@ -53,6 +62,7 @@ struct LiveActivityFlightView: View {
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(.white)
                 .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 .padding(.horizontal, 16)
                 .opacity(phase == .docked ? 1 : 0)
             }
@@ -84,20 +94,37 @@ struct LiveActivityFlightView: View {
         case .lifted:
             return row
         case .docked:
+            // iOS draws the clock over the corner, so stop just before it.
+            if let corner = cornerStatusBar { return CGRect(x: corner.minX - 168, y: 29, width: 160, height: 37) }
             return island
         case .gone:
             if reduceMotion { return row }
+            // Shrinks into the corner, where the island grows from.
+            if let corner = cornerStatusBar { return CGRect(x: corner.maxX - 66, y: 29, width: 37, height: 37) }
             // Shrinks back to the bare island, as if it had taken the countdown in.
             return CGRect(x: island.midX - 63, y: island.minY, width: 126, height: island.height)
         }
     }
 
+    /// The area iPhone Duo's Dynamic Island and status bar share in the top
+    /// right corner, going down the side of the screen or along the top. Nil
+    /// on other iPhones, where it spans the whole width.
+    private var cornerStatusBar: CGRect? {
+        guard #available(iOS 27.1, *), let window else { return nil }
+        return window.reservedRegions(kind: .occlusion)
+            .map(\.frame)
+            .first { $0.minX > window.bounds.midX && $0.maxX > window.bounds.maxX - 1 && $0.minY < 1 }
+    }
+
+    private var window: UIWindow? {
+        UIApplication.shared.connectedScenes
+            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
+            .first
+    }
+
     /// The Dynamic Island, widened as it is around a compact Live Activity.
     /// Without one, just above the top of the screen.
     private var island: CGRect {
-        let window = UIApplication.shared.connectedScenes
-            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
-            .first
         let screenWidth = window?.bounds.width ?? 390
         let safeTop = window?.safeAreaInsets.top ?? 0
         let width = min(screenWidth - 200, 250)

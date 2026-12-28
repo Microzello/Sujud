@@ -3,7 +3,7 @@
 //  Sujud
 //
 //  Counts down to the next prayer: on the Lock Screen, the Home Screen
-//  (small and large), and as Apple Watch complications.
+//  and the Mac's desktop (small and large), and as Apple Watch complications.
 //
 
 import SwiftUI
@@ -22,6 +22,8 @@ struct NextPrayerWidget: Widget {
 
     #if os(watchOS)
     private static let families: [WidgetFamily] = [.accessoryCircular, .accessoryCorner, .accessoryRectangular, .accessoryInline]
+    #elseif os(macOS)
+    private static let families: [WidgetFamily] = [.systemSmall, .systemLarge]
     #else
     private static let families: [WidgetFamily] = [.accessoryCircular, .accessoryRectangular, .accessoryInline, .systemSmall, .systemLarge]
     #endif
@@ -36,6 +38,7 @@ struct NextPrayerWidgetView: View {
         if let next = entry.next {
             let countdown = Text(countdownTo: next.date, from: entry.date, isLuminanceReduced: isLuminanceReduced)
             switch family {
+            #if !os(macOS)
             case .accessoryCircular:
                 // A ring that fills from the last prayer to the next.
                 Gauge(value: entry.progress) {
@@ -57,6 +60,7 @@ struct NextPrayerWidgetView: View {
                     NextPrayerStatus(next: next, now: entry.date, form: .shortName)
                     NextPrayerStatus(next: next, now: entry.date, form: .countdownOnly)
                 }
+            #endif
             #if os(watchOS)
             case .accessoryCorner:
                 countdown
@@ -91,11 +95,13 @@ struct NextPrayerWidgetView: View {
             }
         } else {
             switch family {
+            #if !os(macOS)
             case .accessoryCircular:
                 Image(systemName: "location.slash")
                     .font(.title2)
             case .accessoryInline:
                 Text("Open Sujud")
+            #endif
             default:
                 OpenAppView()
             }
@@ -132,7 +138,7 @@ struct NextPrayerRectangularView: View {
 }
 #endif
 
-#if os(iOS)
+#if os(iOS) || os(macOS)
 #Preview("Small", as: .systemSmall) {
     NextPrayerWidget()
 } timeline: {
@@ -146,6 +152,7 @@ struct NextPrayerRectangularView: View {
 }
 #endif
 
+#if !os(macOS)
 #Preview("Circular", as: .accessoryCircular) {
     NextPrayerWidget()
 } timeline: {
@@ -157,6 +164,7 @@ struct NextPrayerRectangularView: View {
 } timeline: {
     PrayerEntry.sample
 }
+#endif
 
 #if os(watchOS)
 #Preview("Corner", as: .accessoryCorner) {

@@ -9,6 +9,7 @@ import SwiftUI
 struct ContentView: View {
     @Environment(LocationService.self) private var locationService
     @State private var choosingLocation = false
+    private static let locationSymbol = "mappin.and.ellipse"
 
     var body: some View {
         screens
@@ -33,10 +34,80 @@ struct ContentView: View {
     }
 
     @State private var screen = Screen.prayerTimes
+    @State private var isLandscape = false
+    @State private var flightDeck = FlightDeck()
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var screens: some View {
+        ZStack {
+            if hasRoomForBoth {
+                bothScreens
+            } else {
+                tabs
+            }
+        }
+        .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isLandscape = $0 }
+        .environment(flightDeck)
+        .overlay {
+            if let flight = flightDeck.flight {
+                LiveActivityFlightView(flight: flight) { flightDeck.flight = nil }
+                    .id(flight.id)
+            }
+        }
+    }
+
+    /// An iPad or an open iPhone Duo, on its side. Other iPhones stay
+    /// upright, and these have the tabs while they are too.
+    private var hasRoomForBoth: Bool {
+        horizontalSizeClass == .regular && isLandscape && LocationService.hasCompass
+    }
+
+    private var bothScreens: some View {
+        NavigationStack {
+            timesBesideCompass
+                .toolbar {
+                    // Where the tabs would have it: at the top on iPad, and
+                    // last in the bar down the side of iPhone Duo.
+                    ToolbarItem(placement: Self.isPad ? .topBarTrailing : .bottomBar) {
+                        Button("Location", systemImage: Self.locationSymbol) {
+                            choosingLocation = true
+                        }
+                    }
+                }
+        }
+    }
+
+    @ViewBuilder
+    private var timesBesideCompass: some View {
+        if #available(iOS 27.1, *) {
+            // Each keeps to its own side of iPhone Duo's fold.
+            ArrangementView {
+                PrayerTimesScreen()
+            } secondary: {
+                QiblaScreen()
+            }
+            .arrangementViewStyle(.split.axes(.horizontal))
+        } else {
+            HStack(spacing: 0) {
+                PrayerTimesScreen()
+                QiblaScreen()
+            }
+        }
+    }
+
+    private static var isPad: Bool {
+        UIDevice.current.userInterfaceIdiom == .pad
+    }
+
+    /// The button that opens the location picker stands apart from the tabs.
+    /// Only the search role shows just its icon in iPad's tab bar.
+    private static var locationRole: TabRole {
+        if #available(iOS 27.0, *), !isPad { .prominent } else { .search }
+    }
 
     /// Like Photos: the tabs on the left and, on its own on the right, a
     /// button that opens the location picker rather than a screen.
-    private var screens: some View {
+    private var tabs: some View {
         TabView(selection: Binding(
             get: { screen },
             set: { newValue in
@@ -55,7 +126,7 @@ struct ContentView: View {
                     QiblaScreen()
                 }
             }
-            Tab("Location", systemImage: "map", value: .location, role: .search) {
+            Tab("Location", systemImage: Self.locationSymbol, value: .location, role: Self.locationRole) {
                 Color.clear
             }
         }
@@ -72,7 +143,7 @@ struct ContentView: View {
                 .disabled(locationService.location == nil)
             }
             .overlay(alignment: .bottomTrailing) {
-                CornerButton("Location", systemImage: "map") {
+                CornerButton("Location", systemImage: Self.locationSymbol) {
                     choosingLocation = true
                 }
             }
@@ -94,14 +165,27 @@ private struct CornerButton: View {
     }
 
     var body: some View {
-        Button(title, systemImage: systemImage, action: action)
+        Group {
+            if #available(macOS 26.0, *) {
+                Button(action: action) { icon }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: .circle)
+            } else {
+                Button(action: action) { icon }
+                    .buttonStyle(.borderless)
+                    .background(.regularMaterial, in: Circle())
+            }
+        }
+        .help(title)
+        .padding(16)
+    }
+
+    private var icon: some View {
+        Label(title, systemImage: systemImage)
             .labelStyle(.iconOnly)
             .font(.title3)
-            .buttonStyle(.borderless)
             .frame(width: 44, height: 44)
-            .background(.regularMaterial, in: Circle())
-            .help(title)
-            .padding(16)
+            .contentShape(Circle())
     }
 }
 #endif

@@ -22,7 +22,7 @@ enum WidgetLocation {
     }
 
     private static func canUpdate(_ manager: CLLocationManager) -> Bool {
-        #if os(iOS)
+        #if os(iOS) || os(macOS)
         manager.isAuthorizedForWidgetUpdates
         #else
         // Complications never get live updates; waiting for one used up

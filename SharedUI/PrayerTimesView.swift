@@ -14,7 +14,7 @@ struct PrayerTimesView: View {
     @Environment(\.scenePhase) private var scenePhase
     /// The prayer time the running Live Activity counts down to.
     @State private var liveActivityDate: Date?
-    @State private var flight: LiveActivityFlight?
+    @Environment(FlightDeck.self) private var flightDeck
     @State private var liveActivityStarts = 0
     @State private var liveActivityStops = 0
     @State private var liveActivityFailures = 0
@@ -31,12 +31,6 @@ struct PrayerTimesView: View {
             content(timetable: timetable, now: context.date)
         }
         #if os(iOS)
-        .overlay {
-            if let flight {
-                LiveActivityFlightView(flight: flight) { self.flight = nil }
-                    .id(flight.id)
-            }
-        }
         .sensoryFeedback(.success, trigger: liveActivityStarts)
         .sensoryFeedback(.impact(weight: .light), trigger: liveActivityStops)
         .sensoryFeedback(.error, trigger: liveActivityFailures)
@@ -53,16 +47,20 @@ struct PrayerTimesView: View {
     private func content(timetable: Timetable, now: Date) -> some View {
         let status = timetable.status(at: now)
         #if os(watchOS)
-        let page = VStack(spacing: 8) {
-            NextPrayerHeader(next: status.next, now: now)
-            PrayerTable(schedule: status.today, current: status.current?.prayer)
-        }
-        .scenePadding(.horizontal)
-        // One screen under the clock, scrolling only if it doesn't fit.
+        // One screen under the clock, with the rows closer together if need
+        // be, scrolling only if it still doesn't fit.
         ViewThatFits(in: .vertical) {
-            page.frame(maxHeight: .infinity, alignment: .top)
-            ScrollView { page }
+            PrayerPage(status: status, now: now, rowPadding: 5)
+                .frame(maxHeight: .infinity, alignment: .top)
+            PrayerPage(status: status, now: now, rowPadding: 3)
+                .frame(maxHeight: .infinity, alignment: .top)
+            PrayerPage(status: status, now: now, rowPadding: 1.5)
+                .frame(maxHeight: .infinity, alignment: .top)
+            ScrollView { PrayerPage(status: status, now: now, rowPadding: 5) }
         }
+        // The space kept for the screen's round corners is more than the
+        // last row needs, so the page brings its own.
+        .ignoresSafeArea(edges: .bottom)
         #else
         let upcoming = timetable.upcoming(after: now)
         ScrollView {
@@ -126,7 +124,7 @@ struct PrayerTimesView: View {
             liveActivityStops += 1
         } else if PrayerLiveActivity.start(for: event) {
             liveActivityDate = event.date
-            flight = LiveActivityFlight(
+            flightDeck.flight = LiveActivityFlight(
                 source: frame,
                 name: event.prayer.shortName,
                 countdown: Countdown.string(from: .now, to: event.date)
@@ -140,6 +138,22 @@ struct PrayerTimesView: View {
 }
 
 #if os(watchOS)
+/// The countdown above today's times.
+private struct PrayerPage: View {
+    let status: PrayerStatus
+    let now: Date
+    let rowPadding: CGFloat
+
+    var body: some View {
+        VStack(spacing: rowPadding + 3) {
+            NextPrayerHeader(next: status.next, now: now)
+            PrayerTable(schedule: status.today, current: status.current?.prayer, rowPadding: rowPadding)
+        }
+        .scenePadding(.horizontal)
+        .padding(.bottom, 20)
+    }
+}
+
 /// "Maghrib in 1:23:45"
 struct NextPrayerHeader: View {
     let next: PrayerEvent?
@@ -160,6 +174,7 @@ struct NextPrayerHeader: View {
 struct PrayerTable: View {
     let schedule: DaySchedule
     let current: Prayer?
+    let rowPadding: CGFloat
 
     var body: some View {
         VStack(spacing: 0) {
@@ -168,6 +183,7 @@ struct PrayerTable: View {
                     RowSeparator()
                 }
                 PrayerRow(prayer: prayer, date: schedule.date(for: prayer), isCurrent: prayer == current)
+                    .padding(.vertical, rowPadding)
             }
         }
     }
@@ -191,7 +207,6 @@ struct PrayerRow: View {
         .font(.body)
         .fontWeight(isCurrent ? .bold : .regular)
         .monospacedDigit()
-        .padding(.vertical, 5)
         .accessibilityElement(children: .combine)
     }
 }

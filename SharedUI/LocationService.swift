@@ -28,6 +28,16 @@ final class LocationService: NSObject {
 
     @ObservationIgnored private let manager = CLLocationManager()
     @ObservationIgnored private var headingClients = 0
+    #if os(iOS)
+    /// The view headings are measured from the top of.
+    @ObservationIgnored weak var headingView: UIView? {
+        didSet {
+            if #available(iOS 27.0, *), headingClients > 0 {
+                manager.headingBody = headingView
+            }
+        }
+    }
+    #endif
     @ObservationIgnored private var deviceLocationWaiters: [CheckedContinuation<CLLocation?, Never>] = []
 
     /// Whether this device has a compass. The simulator has none, so it
@@ -128,12 +138,19 @@ final class LocationService: NSObject {
         headingClients += 1
         guard headingClients == 1, CLLocationManager.headingAvailable() else { return }
         #if os(iOS)
-        UIDevice.current.beginGeneratingDeviceOrientationNotifications()
-        updateHeadingOrientation()
-        NotificationCenter.default.addObserver(
-            self, selector: #selector(deviceOrientationDidChange),
-            name: UIDevice.orientationDidChangeNotification, object: nil
-        )
+        if #available(iOS 27.0, *) {
+            // Follows the view as it rotates and moves between displays. The
+            // device's orientation can't: an open iPhone Duo says it's
+            // upright while the screen is sideways.
+            manager.headingBody = headingView
+        } else if Self.interfaceRotates {
+            UIDevice.current.beginGeneratingDeviceOrientationNotifications()
+            updateHeadingOrientation()
+            NotificationCenter.default.addObserver(
+                self, selector: #selector(deviceOrientationDidChange),
+                name: UIDevice.orientationDidChangeNotification, object: nil
+            )
+        }
         #endif
         manager.headingFilter = 1
         manager.startUpdatingHeading()
@@ -145,8 +162,12 @@ final class LocationService: NSObject {
         headingClients = max(headingClients - 1, 0)
         guard headingClients == 0 else { return }
         #if os(iOS)
-        NotificationCenter.default.removeObserver(self, name: UIDevice.orientationDidChangeNotification, object: nil)
-        UIDevice.current.endGeneratingDeviceOrientationNotifications()
+        if #available(iOS 27.0, *) {
+            manager.headingBody = nil
+        } else if Self.interfaceRotates {
+            NotificationCenter.default.removeObserver(self, name: UIDevice.orientationDidChangeNotification, object: nil)
+            UIDevice.current.endGeneratingDeviceOrientationNotifications()
+        }
         #endif
         manager.stopUpdatingHeading()
         #endif
@@ -170,11 +191,17 @@ final class LocationService: NSObject {
     }
 
     #if os(iOS)
+    /// iPhones stay upright, which is how headings are measured by default.
+    private static var interfaceRotates: Bool {
+        UIDevice.current.userInterfaceIdiom == .pad
+    }
+
     @objc private func deviceOrientationDidChange() {
         updateHeadingOrientation()
     }
 
-    /// Headings are reported relative to the top of the interface.
+    /// Headings are reported relative to the top of the interface. Only
+    /// needed before iOS 27, which measures them from `headingView`.
     private func updateHeadingOrientation() {
         let orientation = UIDevice.current.orientation
         guard orientation.isPortrait || orientation.isLandscape,

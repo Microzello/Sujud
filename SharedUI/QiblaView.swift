@@ -27,6 +27,10 @@ struct QiblaView: View {
         }
         .padding(Self.padding)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clearOfFold()
+        #if os(iOS)
+        .background(HeadingReference(locationService: locationService))
+        #endif
         .sensoryFeedback(.success, trigger: isFacing) { _, facing in facing }
         .onAppear { locationService.startHeadingUpdates() }
         .onDisappear { locationService.stopHeadingUpdates() }
@@ -42,6 +46,23 @@ struct QiblaView: View {
     private static let font = Font.title2.weight(.semibold)
     #endif
 }
+
+#if os(iOS)
+/// An empty view that tells the compass which way up the screen is, and
+/// which of iPhone Duo's two displays it's on.
+private struct HeadingReference: UIViewRepresentable {
+    let locationService: LocationService
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.isUserInteractionEnabled = false
+        locationService.headingView = view
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) {}
+}
+#endif
 
 struct CompassDial: View {
     /// Degrees the device faces, from true north.

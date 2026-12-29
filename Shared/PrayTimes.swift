@@ -74,7 +74,10 @@ nonisolated struct PrayTimes: Sendable {
 
     /// Computes prayer times for the day containing `date` in `calendar`'s time zone.
     func times(on date: Date, calendar: Calendar = .current, latitude: Double, longitude: Double) -> PrayerTimes {
-        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        // The year has to be Gregorian, whichever calendar the device uses.
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = calendar.timeZone
+        let parts = gregorian.dateComponents([.year, .month, .day], from: date)
         return times(year: parts.year!, month: parts.month!, day: parts.day!, latitude: latitude, longitude: longitude)
     }
 

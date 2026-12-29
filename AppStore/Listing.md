@@ -19,7 +19,7 @@ Free, in all countries. If China mainland is selected, Apple asks for an ICP fil
 
 ## App Privacy
 
-Choose **"No, we do not collect data from this app"**. The label then reads **Data Not Collected**. Location is used and saved only on the device (and the paired Apple Watch), and Apple doesn't count that as collection.
+Choose **"No, we do not collect data from this app"**. The label then reads **Data Not Collected**. Location is used and saved only on the device (and the paired Apple Watch), and Apple doesn't count that as collection. An approximate location is in the prayer times someone sends in Messages, but that goes to the person they choose, never to us.
 
 ## Version 1.0
 
@@ -35,10 +35,11 @@ Choose **"No, we do not collect data from this app"**. The label then reads **Da
 >
 > • Use your current location, or choose any place on the map.
 > • Every time is calculated on your device, even offline.
-> • No accounts, ads, or tracking. Your location stays on your devices.
+> • No accounts, ads, or tracking. Your location stays on your devices, unless you send prayer times to someone.
 > • A notification at each prayer time.
 > • Widgets for the Home Screen, Lock Screen and the Mac's desktop.
-> • Tap a prayer to follow its countdown in a Live Activity.
+> • Tap the countdown to follow it in a Live Activity.
+> • Send the next prayer in Messages. The link opens today's times in an App Clip, with nothing to install.
 > • Qibla compass on devices with a compass, beside the prayer times on iPad and an open iPhone Duo.
 > • An Apple Watch app and complications.
 > • On the Mac, a full-screen countdown on a black screen.
@@ -56,6 +57,16 @@ salah,salat,namaz,muslim,islam,islamic,fajr,dhuhr,asr,maghrib,isha,ramadan,mosqu
 **Support URL**: https://github.com/Microzello/Sujud
 
 **Copyright**: 2026 Omar Ahmed
+
+## What's New in 1.2
+
+> • Sujud in Messages: send the next prayer to anyone. The link opens your city's prayer times in an App Clip, with nothing to install, or send a countdown that ticks in the conversation for people who have Sujud.
+> • Live Activities now start from the countdown at the top. Tap it to start, and again to stop.
+> • Fixes the times on devices that use a Persian, Islamic, Buddhist or Hebrew calendar.
+
+On the Mac and Apple TV:
+
+> • Fixes the times on devices that use a Persian, Islamic, Buddhist or Hebrew calendar.
 
 ## What's New in 1.1.1
 
@@ -113,7 +124,9 @@ Sign-in required: **No**.
 > Sujud has no account. Location Services are optional. On first launch Sujud opens a map and asks for location access. If access is allowed, it uses the current location and closes the map. If access is denied, move the map so the pin is on any place and tap the checkmark (top right). The pin button at the bottom right, beside the tab bar (bottom right of the window on Mac), changes the location later. The location button at the top left of the map uses the current location. Prayer times, widgets, notifications and the Qibla compass all work with a location chosen on the map.
 >
 > • The calculation method is in the Settings app under Apps › Sujud. On the Mac it is in Sujud › Settings.
-> • Tap any prayer in the list to start a Live Activity countdown on the Lock Screen and in the Dynamic Island.
+> • Tap the countdown at the top of the prayer times to start a Live Activity on the Lock Screen and in the Dynamic Island. Tap it again to stop it.
+> • iMessage app: in Messages, tap + and choose Sujud. Link sends the next prayer with a link to the App Clip. Countdown sends a message that counts down to it. Open Sujud once first, so it has a location.
+> • App Clip: opens from that link and shows the prayer times at the sender's city, in that city's time zone. The pin button at the top right switches to the current location, or any place on the map. Example link: https://appclip.apple.com/id?p=com.omarahmed.sujud.Clip&at=43.65,-79.40&tz=America/Toronto&city=Toronto
 > • The Qibla tab appears only on devices with a compass.
 > • Widgets: Lock Screen (gauge, rectangular, inline), Home Screen and Mac desktop (small, medium, large). Sun Path is medium only, and changes through the day with the prayer times.
 > • iPhone Duo and iPad: on their side, the prayer times and the Qibla compass are shown side by side.
@@ -136,6 +149,16 @@ These are in `Screenshots/`, at the exact sizes App Store Connect asks for, as R
 The widgets screenshots (`5 Widgets` on iPhone, `6 Open Widgets` on iPhone Duo, `4 Widgets` on iPad) are each two simulator screenshots taken seconds apart, split by a black bar: the bottom half of the Lock Screen (the Live Activity and the Lock Screen widgets) above the top half of the Today View or Home Screen (the Home Screen widgets, and the Live Activity in the Dynamic Island). They're taken just after waking, before "Swipe up to open" appears. `simctl io screenshot` leaves the Dynamic Island out unless it's given `--mask=black`, and the Duo's inner display needs `--display=3`.
 
 Apple scales these down for smaller iPhones and iPads. The sizes are from [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/), checked in December 2026.
+
+## App Clip
+
+Under App Clip on the version page, once a build with the clip is uploaded:
+
+- Header image (1800 × 1200, no alpha channel): `Artwork/App Clip.png`. `App Clip.swift` renders it from the app's own Sun Path drawing. It has no text, as the card has its own
+- Subtitle (56 max): `Today's prayer times and the countdown to the next.`
+- Action: Open
+
+The link is Apple's own, `https://appclip.apple.com/id?p=com.omarahmed.sujud.Clip`, followed by the place, so there's no website to set up. It only works once a version with the clip is in the App Store. Until then Messages shows a plain "App Clip" card.
 
 ## Header and Search Results
 

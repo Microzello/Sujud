@@ -7,7 +7,7 @@
 import ActivityKit
 import Foundation
 
-/// A Live Activity counting down to one prayer, started by tapping it in the app.
+/// A Live Activity counting down to one prayer, started by tapping its countdown in the app.
 nonisolated struct PrayerActivityAttributes: ActivityAttributes {
     nonisolated struct ContentState: Codable, Hashable {}
 

@@ -9,6 +9,11 @@ import SwiftUI
 struct ContentView: View {
     @Environment(LocationService.self) private var locationService
     @State private var choosingLocation = false
+    #if os(iOS)
+    /// From a link somebody sent. With the app installed, it opens here
+    /// instead of the App Clip.
+    @State private var sharedPlace: SharedPlace?
+    #endif
     private static let locationSymbol = "mappin.and.ellipse"
 
     var body: some View {
@@ -18,15 +23,46 @@ struct ContentView: View {
                     // Until there's a location, there's nothing to go back to.
                     .interactiveDismissDisabled(locationService.location == nil)
             }
+            #if os(iOS)
+            .sheet(isPresented: sharedTimesPresented) {
+                if let sharedPlace {
+                    SharedTimesSheet(place: sharedPlace)
+                }
+            }
+            .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                open(activity.webpageURL)
+            }
+            .onOpenURL(perform: open)
+            #endif
     }
 
     /// The picker also opens by itself while no location is known.
     private var pickerPresented: Binding<Bool> {
         Binding(
-            get: { choosingLocation || locationService.location == nil },
+            get: { (choosingLocation || locationService.location == nil) && !isShowingSharedTimes },
             set: { choosingLocation = $0 }
         )
     }
+
+    private var isShowingSharedTimes: Bool {
+        #if os(iOS)
+        sharedPlace != nil
+        #else
+        false
+        #endif
+    }
+
+    #if os(iOS)
+    private var sharedTimesPresented: Binding<Bool> {
+        Binding(get: { sharedPlace != nil }, set: { if !$0 { sharedPlace = nil } })
+    }
+
+    private func open(_ url: URL?) {
+        guard let place = url.flatMap(SharedPlace.init(url:)) else { return }
+        choosingLocation = false
+        sharedPlace = place
+    }
+    #endif
 
     #if os(iOS)
     private enum Screen: Hashable {
@@ -190,10 +226,32 @@ private struct CornerButton: View {
 }
 #endif
 
+#if os(iOS)
+private struct SharedTimesSheet: View {
+    let place: SharedPlace
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            SharedTimesView(place: place)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(role: .close) { dismiss() }
+                    }
+                }
+        }
+    }
+}
+#endif
+
 private struct PrayerTimesScreen: View {
     var body: some View {
         LocationGate { location in
+            #if os(iOS)
+            LiveActivityTimes(location: location)
+            #else
             PrayerTimesView(location: location)
+            #endif
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.appBackground.ignoresSafeArea())

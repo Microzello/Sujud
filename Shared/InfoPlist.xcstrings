@@ -44,73 +44,73 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يستخدم سجود موقعك لحساب مواقيت الصلاة واتجاه القبلة. يبقى موقعك على أجهزتك."
+            "value" : "يستخدم سجود موقعك لحساب مواقيت الصلاة واتجاه القبلة. يبقى موقعك على أجهزتك، ما لم ترسل مواقيت الصلاة إلى شخص ما."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "নামাজের সময় ও কিবলার দিক নির্ণয় করতে সুজুদ আপনার অবস্থান ব্যবহার করে। আপনার অবস্থান আপনার ডিভাইসগুলোতেই থাকে।"
+            "value" : "নামাজের সময় ও কিবলার দিক নির্ণয় করতে সুজুদ আপনার অবস্থান ব্যবহার করে। আপনি কাউকে নামাজের সময় না পাঠালে আপনার অবস্থান আপনার ডিভাইসগুলোতেই থাকে।"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud verwendet deinen Standort, um die Gebetszeiten und die Qibla-Richtung zu berechnen. Dein Standort bleibt auf deinen Geräten."
+            "value" : "Sujud verwendet deinen Standort, um die Gebetszeiten und die Qibla-Richtung zu berechnen. Dein Standort bleibt auf deinen Geräten, außer du sendest jemandem Gebetszeiten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Sujud uses your location to calculate prayer times and the Qibla direction. Your location stays on your devices."
+            "value" : "Sujud uses your location to calculate prayer times and the Qibla direction. Your location stays on your devices, unless you send prayer times to someone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud usa tu ubicación para calcular los horarios de oración y la dirección de la qibla. Tu ubicación se queda en tus dispositivos."
+            "value" : "Sujud usa tu ubicación para calcular los horarios de oración y la dirección de la qibla. Tu ubicación se queda en tus dispositivos, salvo que envíes los horarios de oración a alguien."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجود از موقعیت شما برای محاسبهٔ اوقات شرعی و جهت قبله استفاده می‌کند. موقعیت شما فقط روی دستگاه‌های خودتان می‌ماند."
+            "value" : "سجود از موقعیت شما برای محاسبهٔ اوقات شرعی و جهت قبله استفاده می‌کند. موقعیت شما فقط روی دستگاه‌های خودتان می‌ماند، مگر اینکه اوقات شرعی را برای کسی بفرستید."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud utilise votre position pour calculer les heures de prière et la direction de la qibla. Votre position reste sur vos appareils."
+            "value" : "Sujud utilise votre position pour calculer les heures de prière et la direction de la qibla. Votre position reste sur vos appareils, sauf si vous envoyez les heures de prière à quelqu’un."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud menggunakan lokasi Anda untuk menghitung waktu salat dan arah kiblat. Lokasi Anda tetap berada di perangkat Anda."
+            "value" : "Sujud menggunakan lokasi Anda untuk menghitung waktu salat dan arah kiblat. Lokasi Anda tetap berada di perangkat Anda, kecuali jika Anda mengirim waktu salat kepada seseorang."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud menggunakan lokasi anda untuk mengira waktu solat dan arah kiblat. Lokasi anda kekal pada peranti anda."
+            "value" : "Sujud menggunakan lokasi anda untuk mengira waktu solat dan arah kiblat. Lokasi anda kekal pada peranti anda, melainkan anda menghantar waktu solat kepada seseorang."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud использует вашу геопозицию, чтобы рассчитать время намаза и направление киблы. Ваша геопозиция остаётся на ваших устройствах."
+            "value" : "Sujud использует вашу геопозицию, чтобы рассчитать время намаза и направление киблы. Ваша геопозиция остаётся на ваших устройствах, если вы не отправляете кому-то время намаза."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud, namaz vakitlerini ve kıble yönünü hesaplamak için konumunuzu kullanır. Konumunuz cihazlarınızda kalır."
+            "value" : "Sujud, namaz vakitlerini ve kıble yönünü hesaplamak için konumunuzu kullanır. Birine namaz vakitlerini göndermediğiniz sürece konumunuz cihazlarınızda kalır."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجود نماز کے اوقات اور قبلہ کی سمت معلوم کرنے کے لیے آپ کا مقام استعمال کرتا ہے۔ آپ کا مقام آپ کے آلات پر ہی رہتا ہے۔"
+            "value" : "سجود نماز کے اوقات اور قبلہ کی سمت معلوم کرنے کے لیے آپ کا مقام استعمال کرتا ہے۔ آپ کا مقام آپ کے آلات پر ہی رہتا ہے، سوائے اس کے کہ آپ کسی کو نماز کے اوقات بھیجیں۔"
           }
         }
       }
@@ -122,73 +122,73 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يستخدم سجود موقعك لحساب مواقيت الصلاة واتجاه القبلة. يبقى موقعك على أجهزتك."
+            "value" : "يستخدم سجود موقعك لحساب مواقيت الصلاة واتجاه القبلة. يبقى موقعك على أجهزتك، ما لم ترسل مواقيت الصلاة إلى شخص ما."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "নামাজের সময় ও কিবলার দিক নির্ণয় করতে সুজুদ আপনার অবস্থান ব্যবহার করে। আপনার অবস্থান আপনার ডিভাইসগুলোতেই থাকে।"
+            "value" : "নামাজের সময় ও কিবলার দিক নির্ণয় করতে সুজুদ আপনার অবস্থান ব্যবহার করে। আপনি কাউকে নামাজের সময় না পাঠালে আপনার অবস্থান আপনার ডিভাইসগুলোতেই থাকে।"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud verwendet deinen Standort, um die Gebetszeiten und die Qibla-Richtung zu berechnen. Dein Standort bleibt auf deinen Geräten."
+            "value" : "Sujud verwendet deinen Standort, um die Gebetszeiten und die Qibla-Richtung zu berechnen. Dein Standort bleibt auf deinen Geräten, außer du sendest jemandem Gebetszeiten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Sujud uses your location to calculate prayer times and the Qibla direction. Your location stays on your devices."
+            "value" : "Sujud uses your location to calculate prayer times and the Qibla direction. Your location stays on your devices, unless you send prayer times to someone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud usa tu ubicación para calcular los horarios de oración y la dirección de la qibla. Tu ubicación se queda en tus dispositivos."
+            "value" : "Sujud usa tu ubicación para calcular los horarios de oración y la dirección de la qibla. Tu ubicación se queda en tus dispositivos, salvo que envíes los horarios de oración a alguien."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجود از موقعیت شما برای محاسبهٔ اوقات شرعی و جهت قبله استفاده می‌کند. موقعیت شما فقط روی دستگاه‌های خودتان می‌ماند."
+            "value" : "سجود از موقعیت شما برای محاسبهٔ اوقات شرعی و جهت قبله استفاده می‌کند. موقعیت شما فقط روی دستگاه‌های خودتان می‌ماند، مگر اینکه اوقات شرعی را برای کسی بفرستید."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud utilise votre position pour calculer les heures de prière et la direction de la qibla. Votre position reste sur vos appareils."
+            "value" : "Sujud utilise votre position pour calculer les heures de prière et la direction de la qibla. Votre position reste sur vos appareils, sauf si vous envoyez les heures de prière à quelqu’un."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud menggunakan lokasi Anda untuk menghitung waktu salat dan arah kiblat. Lokasi Anda tetap berada di perangkat Anda."
+            "value" : "Sujud menggunakan lokasi Anda untuk menghitung waktu salat dan arah kiblat. Lokasi Anda tetap berada di perangkat Anda, kecuali jika Anda mengirim waktu salat kepada seseorang."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud menggunakan lokasi anda untuk mengira waktu solat dan arah kiblat. Lokasi anda kekal pada peranti anda."
+            "value" : "Sujud menggunakan lokasi anda untuk mengira waktu solat dan arah kiblat. Lokasi anda kekal pada peranti anda, melainkan anda menghantar waktu solat kepada seseorang."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud использует вашу геопозицию, чтобы рассчитать время намаза и направление киблы. Ваша геопозиция остаётся на ваших устройствах."
+            "value" : "Sujud использует вашу геопозицию, чтобы рассчитать время намаза и направление киблы. Ваша геопозиция остаётся на ваших устройствах, если вы не отправляете кому-то время намаза."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sujud, namaz vakitlerini ve kıble yönünü hesaplamak için konumunuzu kullanır. Konumunuz cihazlarınızda kalır."
+            "value" : "Sujud, namaz vakitlerini ve kıble yönünü hesaplamak için konumunuzu kullanır. Birine namaz vakitlerini göndermediğiniz sürece konumunuz cihazlarınızda kalır."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجود نماز کے اوقات اور قبلہ کی سمت معلوم کرنے کے لیے آپ کا مقام استعمال کرتا ہے۔ آپ کا مقام آپ کے آلات پر ہی رہتا ہے۔"
+            "value" : "سجود نماز کے اوقات اور قبلہ کی سمت معلوم کرنے کے لیے آپ کا مقام استعمال کرتا ہے۔ آپ کا مقام آپ کے آلات پر ہی رہتا ہے، سوائے اس کے کہ آپ کسی کو نماز کے اوقات بھیجیں۔"
           }
         }
       }

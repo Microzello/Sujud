@@ -7,8 +7,9 @@
 import ActivityKit
 import Foundation
 
-/// Countdowns on the Lock Screen and in the Dynamic Island for a prayer the
-/// user tapped. Only one runs at a time.
+/// The countdown to the next prayer on the Lock Screen and in the Dynamic
+/// Island, started by tapping the one at the top of the app. Only one runs
+/// at a time.
 enum PrayerLiveActivity {
     /// The prayer time the running countdown is for, if there is one.
     static var current: Date? {

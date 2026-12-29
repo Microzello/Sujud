@@ -14,25 +14,34 @@ struct ClockRow: Identifiable {
     let caption: String
     let name: String
     let date: Date?
-    /// Tints the caption, for the prayer whose Live Activity is running.
-    var isSelected = false
-    /// Called with the row's frame in global coordinates.
-    var onTap: ((CGRect) -> Void)? = nil
 }
 
 /// The title and rows, without scrolling.
 struct ClockListContent: View {
     let title: String
+    var titleTop = ClockMetrics.titleTop
+    /// Tints the title.
+    var isTitleSelected = false
+    /// Called with the title's frame in global coordinates.
+    var onTitleTap: ((CGRect) -> Void)? = nil
     let rows: [ClockRow]
+    @State private var titleFrame = CGRect.zero
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(title)
                 .font(ClockMetrics.titleFont)
+                .foregroundStyle(isTitleSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-                .padding(.top, ClockMetrics.titleTop)
+                .contentShape(Rectangle())
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { titleFrame = $0 }
+                .onTapGesture { onTitleTap?(titleFrame) }
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityAddTraits(onTitleTap == nil ? [] : .isButton)
+                .accessibilityAddTraits(isTitleSelected ? .isSelected : [])
+                .padding(.top, titleTop)
                 .padding(.bottom, ClockMetrics.titleBottom)
             RowSeparator()
             ForEach(rows) { row in
@@ -46,14 +55,13 @@ struct ClockListContent: View {
 
 struct ClockRowView: View {
     let row: ClockRow
-    @State private var frame = CGRect.zero
 
     var body: some View {
         HStack(alignment: .lastTextBaseline) {
             VStack(alignment: .leading, spacing: ClockMetrics.captionSpacing) {
                 Text(row.caption)
                     .font(ClockMetrics.captionFont)
-                    .foregroundStyle(row.isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                    .foregroundStyle(.secondary)
                     .monospacedDigit()
                 Text(row.name)
                     .font(ClockMetrics.nameFont)
@@ -69,12 +77,7 @@ struct ClockRowView: View {
         }
         .padding(.top, ClockMetrics.rowTop)
         .padding(.bottom, ClockMetrics.rowBottom)
-        .contentShape(Rectangle())
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
-        .onTapGesture { row.onTap?(frame) }
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(row.onTap == nil ? [] : .isButton)
-        .accessibilityAddTraits(row.isSelected ? .isSelected : [])
     }
 }
 

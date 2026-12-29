@@ -122,6 +122,20 @@ struct TimetableTests {
         #expect(progress > 0 && progress < 1)
     }
 
+    /// Some regions use another calendar, but the sun doesn't.
+    @Test(arguments: [Calendar.Identifier.persian, .islamicUmmAlQura, .buddhist, .hebrew])
+    func timesAreTheSameInEveryCalendar(_ identifier: Calendar.Identifier) throws {
+        var gregorian = Calendar(identifier: .gregorian), other = Calendar(identifier: identifier)
+        let zone = try #require(TimeZone(identifier: "Asia/Tehran"))
+        gregorian.timeZone = zone
+        other.timeZone = zone
+        let date = Date(timeIntervalSince1970: 1_798_532_000)
+        let calculator = PrayTimes(method: .mwl, asr: .standard)
+        let expected = Timetable(latitude: 35.69, longitude: 51.39, calculator: calculator, calendar: gregorian).schedule(for: date)
+        let actual = Timetable(latitude: 35.69, longitude: 51.39, calculator: calculator, calendar: other).schedule(for: date)
+        #expect(actual == expected)
+    }
+
     @Test func eventsCoverConsecutiveDays() {
         let events = timetable.events(startingOn: date(12, 0), days: 3)
         #expect(events.count == 18)
@@ -184,6 +198,67 @@ struct SunPathTests {
         #expect(!path.sunRises)
         #expect(path.positions[.dhuhr] == 0.5)
         #expect(path.positions[.sunrise] == nil)
+    }
+}
+
+struct SharedPlaceTests {
+    private func toronto() throws -> SharedPlace {
+        var place = try #require(SharedPlace(latitude: 43.6532, longitude: -79.3832))
+        place.name = "Toronto"
+        place.timeZone = try #require(TimeZone(identifier: "America/Toronto"))
+        return place
+    }
+
+    @Test func linkOpensTheAppClipWithAnApproximatePlace() throws {
+        #expect(try toronto().url.absoluteString == "https://appclip.apple.com/id?p=com.omarahmed.sujud.Clip&at=43.65,-79.40&tz=America/Toronto&city=Toronto")
+    }
+
+    @Test func linksCarryEverything() throws {
+        var place = try toronto()
+        #expect(SharedPlace(url: place.url) == place)
+        place.name = "São Paulo & عمّان"
+        place.method = .isna
+        place.asr = .hanafi
+        #expect(SharedPlace(url: place.url) == place)
+        place.name = nil
+        #expect(SharedPlace(url: place.url) == place)
+
+        let prayer = SharedPrayer(place: place, event: PrayerEvent(prayer: .maghrib, date: Date(timeIntervalSince1970: 1_798_580_000)))
+        #expect(SharedPrayer(url: prayer.url) == prayer)
+        // A message's link also opens the App Clip.
+        #expect(SharedPlace(url: prayer.url) == place)
+    }
+
+    @Test(arguments: [
+        "https://appclip.apple.com/id?p=com.omarahmed.sujud.Clip",
+        "https://appclip.apple.com/id?p=com.omarahmed.sujud.Clip&at=43.65",
+        "https://appclip.apple.com/id?p=com.omarahmed.sujud.Clip&at=91,0",
+        "https://appclip.apple.com/id?p=com.omarahmed.sujud.Clip&at=nan,0",
+        "https://appclip.apple.com/id?p=com.example.Clip&at=43.65,-79.40",
+        "https://example.com/id?p=com.omarahmed.sujud.Clip&at=43.65,-79.40",
+    ])
+    func otherLinksAreIgnored(_ link: String) throws {
+        #expect(SharedPlace(url: try #require(URL(string: link))) == nil)
+    }
+
+    /// Within a minute of the sender's own times. In Stockholm that's but for
+    /// a few nights, when it barely gets dark enough for Fajr and Isha.
+    @Test(arguments: [(43.6532, -79.3832), (51.5074, -0.1278), (21.4225, 39.8262), (-33.8688, 151.2093), (59.3293, 18.0686)])
+    func approximatePlaceKeepsTheTimes(latitude: Double, longitude: Double) throws {
+        let calculator = PrayTimes(method: .mwl, asr: .standard)
+        let place = try #require(SharedPlace(latitude: latitude, longitude: longitude))
+        let start = Date(timeIntervalSince1970: 1_798_520_000)
+        let exact = Timetable(latitude: latitude, longitude: longitude, calculator: calculator).events(startingOn: start, days: 365)
+        let shared = Timetable(latitude: place.latitude, longitude: place.longitude, calculator: calculator).events(startingOn: start, days: 365)
+        try #require(exact.count == shared.count)
+        let further = zip(exact, shared).filter { abs($0.date.timeIntervalSince($1.date)) > 60 }.count
+        #expect(Double(further) / Double(exact.count) < (latitude > 55 ? 0.01 : 0.0001))
+    }
+
+    @Test func timesAreInThePlacesTimeZone() throws {
+        var place = try toronto()
+        place.timeZone = try #require(TimeZone(identifier: "Asia/Tokyo"))
+        #expect(place.timetable.calendar.timeZone.identifier == "Asia/Tokyo")
     }
 }
 

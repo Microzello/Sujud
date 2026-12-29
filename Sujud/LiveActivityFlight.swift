@@ -2,7 +2,7 @@
 //  LiveActivityFlight.swift
 //  Sujud
 //
-//  Shows where a Live Activity went: the tapped prayer lights up, turns
+//  Shows where a Live Activity went: the tapped countdown lights up, turns
 //  into a pill like the Dynamic Island's with the prayer and its countdown,
 //  and flies up into the island, or off the top on iPhones without one.
 //  iPhone Duo's island is in the corner, with the status bar beside it.
@@ -14,14 +14,14 @@ import UIKit
 
 struct LiveActivityFlight: Identifiable {
     let id = UUID()
-    /// The tapped row, in global coordinates.
+    /// The tapped countdown, in global coordinates.
     let source: CGRect
     let name: String
     let countdown: String
 }
 
-/// The flight under way, if any. The list starts it and `ContentView` draws
-/// it, over everything, since the list may only have half of the screen.
+/// The flight under way, if any. The prayer times start it and `ContentView` draws
+/// it, over everything, since they may only have half of the screen.
 @Observable
 final class FlightDeck {
     var flight: LiveActivityFlight?
@@ -34,7 +34,7 @@ struct LiveActivityFlightView: View {
     @State private var phase = Phase.lifted
 
     private enum Phase {
-        /// A highlight over the tapped row.
+        /// A highlight over the tapped countdown.
         case lifted
         /// A pill over the Dynamic Island, showing the countdown. Beside
         /// it on iPhone Duo.
@@ -89,16 +89,16 @@ struct LiveActivityFlightView: View {
     }
 
     private func frame(for phase: Phase) -> CGRect {
-        let row = flight.source.insetBy(dx: -12, dy: 0)
+        let title = flight.source.insetBy(dx: -12, dy: -4)
         switch phase {
         case .lifted:
-            return row
+            return title
         case .docked:
             // iOS draws the clock over the corner, so stop just before it.
             if let corner = cornerStatusBar { return CGRect(x: corner.minX - 168, y: 29, width: 160, height: 37) }
             return island
         case .gone:
-            if reduceMotion { return row }
+            if reduceMotion { return title }
             // Shrinks into the corner, where the island grows from.
             if let corner = cornerStatusBar { return CGRect(x: corner.maxX - 66, y: 29, width: 37, height: 37) }
             // Shrinks back to the bare island, as if it had taken the countdown in.

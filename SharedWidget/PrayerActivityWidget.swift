@@ -2,7 +2,7 @@
 //  PrayerActivityWidget.swift
 //  Sujud
 //
-//  The Live Activity started by tapping a prayer in the app.
+//  The Live Activity started by tapping the countdown in the app.
 //
 
 #if os(iOS)

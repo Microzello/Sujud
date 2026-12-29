@@ -52,3 +52,10 @@ nonisolated enum Countdown {
         max(Int(date.timeIntervalSince(now).rounded(.up)) - 1, 0)
     }
 }
+
+nonisolated extension Date {
+    /// The start of this second. Countdowns that tick from here never skip a digit.
+    static var wholeSecond: Date {
+        Date(timeIntervalSinceReferenceDate: Date.now.timeIntervalSinceReferenceDate.rounded(.down))
+    }
+}

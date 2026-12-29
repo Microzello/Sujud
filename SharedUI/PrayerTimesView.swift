@@ -9,38 +9,21 @@ import SwiftUI
 /// Today's prayer times. On iPhone, iPad and Mac they're laid out like the
 /// Clock app's World Clock page, titled with the countdown to the next prayer.
 struct PrayerTimesView: View {
-    let location: CLLocation
-    #if os(iOS)
-    @Environment(\.scenePhase) private var scenePhase
-    /// The prayer time the running Live Activity counts down to.
-    @State private var liveActivityDate: Date?
-    @Environment(FlightDeck.self) private var flightDeck
-    @State private var liveActivityStarts = 0
-    @State private var liveActivityStops = 0
-    @State private var liveActivityFailures = 0
+    /// Made again every second, as the settings may have changed.
+    let timetable: () -> Timetable
+    #if !os(watchOS)
+    var titleTop = ClockMetrics.titleTop
+    /// Tints the title, while the next prayer's Live Activity is running.
+    var isSelected: (PrayerEvent) -> Bool = { _ in false }
+    /// Called with the next prayer and the title's frame in global
+    /// coordinates, when the title is tapped.
+    var onTitleTap: ((PrayerEvent, CGRect) -> Void)?
     #endif
 
     var body: some View {
-        // Ticks on whole seconds so the countdowns never skip a digit.
-        let start = Date(timeIntervalSinceReferenceDate: Date.now.timeIntervalSinceReferenceDate.rounded(.down))
-        TimelineView(.periodic(from: start, by: 1)) { context in
-            let timetable = Timetable(
-                latitude: location.coordinate.latitude,
-                longitude: location.coordinate.longitude
-            )
-            content(timetable: timetable, now: context.date)
+        TimelineView(.periodic(from: .wholeSecond, by: 1)) { context in
+            content(timetable: timetable(), now: context.date)
         }
-        #if os(iOS)
-        .sensoryFeedback(.success, trigger: liveActivityStarts)
-        .sensoryFeedback(.impact(weight: .light), trigger: liveActivityStops)
-        .sensoryFeedback(.error, trigger: liveActivityFailures)
-        .onChange(of: scenePhase, initial: true) { _, phase in
-            // The countdown may have been dismissed from the Lock Screen.
-            if phase == .active {
-                liveActivityDate = PrayerLiveActivity.current
-            }
-        }
-        #endif
     }
 
     @ViewBuilder
@@ -68,14 +51,15 @@ struct PrayerTimesView: View {
                 title: status.next.map { next in
                     String(localized: "\(next.prayer.localizedName) in \(Countdown.string(from: now, to: next.date))")
                 } ?? String(localized: "Prayer Times"),
+                titleTop: titleTop,
+                isTitleSelected: status.next.map(isSelected) ?? false,
+                onTitleTap: titleAction(for: status.next),
                 rows: Prayer.allCases.map { prayer in
                     ClockRow(
                         id: prayer.rawValue,
-                        caption: Self.caption(for: upcoming[prayer], now: now),
+                        caption: Self.caption(for: upcoming[prayer], now: now, calendar: timetable.calendar),
                         name: prayer.localizedName,
-                        date: upcoming[prayer]?.date,
-                        isSelected: hasLiveActivity(upcoming[prayer]),
-                        onTap: tapAction(for: upcoming[prayer])
+                        date: upcoming[prayer]?.date
                     )
                 }
             )
@@ -86,55 +70,35 @@ struct PrayerTimesView: View {
         #endif
     }
 
+    #if !os(watchOS)
+    private func titleAction(for next: PrayerEvent?) -> ((CGRect) -> Void)? {
+        guard let next, let onTitleTap else { return nil }
+        return { frame in onTitleTap(next, frame) }
+    }
+
     /// "1:23:45", or "20:12:05, tomorrow".
-    private static func caption(for event: PrayerEvent?, now: Date) -> String {
+    private static func caption(for event: PrayerEvent?, now: Date, calendar: Calendar) -> String {
         // A non-empty placeholder keeps rows the same height when a time can't be calculated.
         guard let event else { return " " }
         let countdown = Countdown.string(from: now, to: event.date)
-        return Calendar.autoupdatingCurrent.isDate(event.date, inSameDayAs: now)
+        return calendar.isDate(event.date, inSameDayAs: now)
             ? countdown
             : String(localized: "\(countdown), tomorrow")
     }
-
-    private func hasLiveActivity(_ event: PrayerEvent?) -> Bool {
-        #if os(iOS)
-        guard let event, let liveActivityDate else { return false }
-        return abs(event.date.timeIntervalSince(liveActivityDate)) < 1
-        #else
-        return false
-        #endif
-    }
-
-    /// Tapping a prayer starts a Live Activity counting down to it, and
-    /// tapping it again stops it (iPhone only).
-    private func tapAction(for event: PrayerEvent?) -> ((CGRect) -> Void)? {
-        #if os(iOS)
-        guard let event else { return nil }
-        return { frame in toggleLiveActivity(for: event, from: frame) }
-        #else
-        return nil
-        #endif
-    }
-
-    #if os(iOS)
-    private func toggleLiveActivity(for event: PrayerEvent, from frame: CGRect) {
-        if hasLiveActivity(event) {
-            PrayerLiveActivity.end()
-            liveActivityDate = nil
-            liveActivityStops += 1
-        } else if PrayerLiveActivity.start(for: event) {
-            liveActivityDate = event.date
-            flightDeck.flight = LiveActivityFlight(
-                source: frame,
-                name: event.prayer.shortName,
-                countdown: Countdown.string(from: .now, to: event.date)
-            )
-            liveActivityStarts += 1
-        } else {
-            liveActivityFailures += 1
-        }
-    }
     #endif
+}
+
+extension PrayerTimesView {
+    /// The times for `location`, calculated as chosen in Settings.
+    init(location: CLLocation) {
+        self.init(timetable: { Timetable(location: location) })
+    }
+}
+
+extension Timetable {
+    init(location: CLLocation) {
+        self.init(latitude: location.coordinate.latitude, longitude: location.coordinate.longitude)
+    }
 }
 
 #if os(watchOS)

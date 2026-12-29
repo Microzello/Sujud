@@ -121,11 +121,11 @@ These are in `Screenshots/`, at the exact sizes App Store Connect asks for, as R
 
 - iPhone with Dynamic Island, medium display (1206 × 2622), required: `iPhone 6.3 - 1 Dark`, `2 Light`, `3 Qibla`, `4 Map`, `5 Widgets`, `6 Settings`
 - iPhone with Dynamic Island, large display (1320 × 2868), optional: the same six in `iPhone 6.9`
-- iPhone Duo, inner display (2853 × 2007): `iPhone Duo - 1 Open Dark`, `2 Open Light`, `3 Open Map`; outer display (1398 × 2034): `iPhone Duo - 4 Closed Dark`, `5 Closed Qibla`. Required from April 2027, and until then they add the iPhone Duo badge to the product page
+- iPhone Duo, inner display (2853 × 2007): `iPhone Duo - 1 Open Dark`, `2 Open Light`, `3 Open Map`; outer display (1398 × 2034): `iPhone Duo - 4 Closed Dark`, `5 Closed Qibla`; inner again: `6 Open Widgets`. Required from April 2027, and until then they add the iPhone Duo badge to the product page
 
-`5 Widgets` is two simulator screenshots taken seconds apart, split by a black bar: the bottom half of the Lock Screen (the Live Activity and the Lock Screen widgets) above the top half of the Today View (the medium widget, and the Live Activity in the Dynamic Island). The Lock Screen's "Swipe up to open" hint is painted out.
-- iPad 13" Display (2752 × 2064), required: `iPad 13 - 1 Dark`, `iPad 13 - 2 Light`, `iPad 13 - 3 Map`
-- Apple Watch (416 × 496): `Apple Watch - 1`
+The widgets screenshots (`5 Widgets` on iPhone, `6 Open Widgets` on iPhone Duo, `4 Widgets` on iPad) are each two simulator screenshots taken seconds apart, split by a black bar: the bottom half of the Lock Screen (the Live Activity and the Lock Screen widgets) above the top half of the Today View or Home Screen (the Home Screen widgets, and the Live Activity in the Dynamic Island). They're taken just after waking, before "Swipe up to open" appears. `simctl io screenshot` leaves the Dynamic Island out unless it's given `--mask=black`, and the Duo's inner display needs `--display=3`.
+- iPad 13" Display (2752 × 2064), required: `iPad 13 - 1 Dark`, `iPad 13 - 2 Light`, `iPad 13 - 3 Map`, `iPad 13 - 4 Widgets`
+- Apple Watch (416 × 496): `Apple Watch - 1`, `Apple Watch - 2 Complications` (the Modular face)
 - Mac (2880 × 1800): `Mac - 1 Dark`, `Mac - 2 Light`
 - Apple TV (3840 × 2160): `Apple TV - 1` (the countdown), `Apple TV - 2` (with today's times)
 

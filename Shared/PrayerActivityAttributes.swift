@@ -3,11 +3,12 @@
 //  Sujud
 //
 
-#if os(iOS)
+#if os(iOS) || os(macOS)
 import ActivityKit
 import Foundation
 
 /// A Live Activity counting down to one prayer, started by tapping its countdown in the app.
+@available(macOS 27.3, *)
 nonisolated struct PrayerActivityAttributes: ActivityAttributes {
     nonisolated struct ContentState: Codable, Hashable {}
 

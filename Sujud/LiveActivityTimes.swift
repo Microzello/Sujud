@@ -3,16 +3,19 @@
 //  Sujud
 //
 
-#if os(iOS)
+#if os(iOS) || os(macOS)
 import CoreLocation
 import SwiftUI
 
 /// Today's prayer times. Tapping the countdown at the top starts a Live
 /// Activity with it, and tapping it again stops it.
+@available(macOS 27.3, *)
 struct LiveActivityTimes: View {
     let location: CLLocation
     @Environment(\.scenePhase) private var scenePhase
+    #if os(iOS)
     @Environment(FlightDeck.self) private var flightDeck
+    #endif
     /// The prayer time the running Live Activity counts down to.
     @State private var countingDownTo: Date?
     @State private var starts = 0
@@ -48,11 +51,13 @@ struct LiveActivityTimes: View {
             stops += 1
         } else if PrayerLiveActivity.start(for: next) {
             countingDownTo = next.date
+            #if os(iOS)
             flightDeck.flight = LiveActivityFlight(
                 source: frame,
                 name: next.prayer.shortName,
                 countdown: Countdown.string(from: .now, to: next.date)
             )
+            #endif
             starts += 1
         } else {
             failures += 1

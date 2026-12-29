@@ -14,6 +14,10 @@ struct SujudWidgetsBundle: WidgetBundle {
         SunPathWidget()
         #if os(iOS)
         PrayerActivityWidget()
+        #else
+        if #available(macOS 27.3, *) {
+            PrayerActivityWidget()
+        }
         #endif
     }
 }

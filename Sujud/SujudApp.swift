@@ -11,6 +11,9 @@ import WidgetKit
 
 @main
 struct SujudApp: App {
+    #if os(macOS)
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    #endif
     @State private var locationService = LocationService()
     @Environment(\.scenePhase) private var scenePhase
 
@@ -23,6 +26,9 @@ struct SujudApp: App {
         WindowGroup {
             ContentView()
                 .environment(locationService)
+                #if os(macOS)
+                .frame(minWidth: 420, minHeight: Self.minHeight)
+                #endif
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     guard phase == .active else { return }
                     // Settings may have changed in the Settings app while we
@@ -61,17 +67,30 @@ struct SujudApp: App {
         #endif
 
         #if os(macOS)
+        MenuBarTimes(locationService: locationService)
+
         Settings {
             SettingsView()
         }
         #endif
     }
 
+    #if os(macOS)
+    /// Room below the title bar for all six times and the buttons in the
+    /// corners, or as much as fits on the screen. The width fits the longest
+    /// names.
+    private static let minHeight = min(672, (NSScreen.main?.visibleFrame.height ?? 704) - 32)
+    #endif
+
     private func settingsDidChange() {
         #if os(iOS)
         PrayerLiveActivity.endFinished()
         WatchSync.shared.activate()
         WatchSync.shared.push()
+        #else
+        if #available(macOS 27.3, *) {
+            PrayerLiveActivity.endFinished()
+        }
         #endif
         WidgetCenter.shared.reloadAllTimelines()
         rescheduleNotifications()
@@ -82,3 +101,33 @@ struct SujudApp: App {
         Task { await NotificationScheduler.reschedule(for: location) }
     }
 }
+
+#if os(macOS)
+/// Opens the window when a widget is clicked. The click arrives as a user
+/// activity, and SwiftUI ignores those while the app has no window open.
+private final class AppDelegate: NSObject, NSApplicationDelegate {
+    func application(
+        _ application: NSApplication,
+        continue userActivity: NSUserActivity,
+        restorationHandler: @escaping ([any NSUserActivityRestoring]) -> Void
+    ) -> Bool {
+        application.reopen()
+        return true
+    }
+}
+
+extension NSApplication {
+    /// Does what a click on the Dock icon does: brings back a closed or
+    /// minimized window, and nothing if there's one on screen.
+    func reopen() {
+        let event = NSAppleEventDescriptor(
+            eventClass: AEEventClass(kCoreEventClass),
+            eventID: AEEventID(kAEReopenApplication),
+            targetDescriptor: .currentProcess(),
+            returnID: AEReturnID(kAutoGenerateReturnID),
+            transactionID: AETransactionID(kAnyTransactionID)
+        )
+        _ = try? event.sendEvent(options: .noReply, timeout: TimeInterval(kAEDefaultTimeout))
+    }
+}
+#endif

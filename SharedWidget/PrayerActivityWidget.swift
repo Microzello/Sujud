@@ -5,11 +5,12 @@
 //  The Live Activity started by tapping the countdown in the app.
 //
 
-#if os(iOS)
+#if os(iOS) || os(macOS)
 import ActivityKit
 import SwiftUI
 import WidgetKit
 
+@available(macOS 27.3, *)
 struct PrayerActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: PrayerActivityAttributes.self) { context in
@@ -72,18 +73,19 @@ struct PrayerActivityWidget: Widget {
 
 /// Tells `content` whether the Dynamic Island is too narrow for the usual
 /// compact layout, as it is on iPhone Duo and on its side.
+@available(macOS 27.3, *)
 private struct IslandWidthReader<Content: View>: View {
     @ViewBuilder let content: (Bool) -> Content
 
     var body: some View {
-        if #available(iOS 27.0, *) {
+        if #available(iOS 27.0, macOS 27.3, *) {
             Reader(content: content)
         } else {
             content(false)
         }
     }
 
-    @available(iOS 27.0, *)
+    @available(iOS 27.0, macOS 27.3, *)
     private struct Reader: View {
         @Environment(\.isDynamicIslandLimitedInWidth) private var isLimited
         let content: (Bool) -> Content
@@ -95,6 +97,7 @@ private struct IslandWidthReader<Content: View>: View {
 }
 
 /// Counts down to the prayer and stops at zero.
+@available(macOS 27.3, *)
 struct PrayerActivityCountdown: View {
     let attributes: PrayerActivityAttributes
 
@@ -105,6 +108,7 @@ struct PrayerActivityCountdown: View {
 }
 
 /// Lock Screen and banner: the prayer and its time, with the countdown beside them.
+@available(macOS 27.3, *)
 struct PrayerActivityLockScreenView: View {
     let attributes: PrayerActivityAttributes
 
@@ -125,9 +129,11 @@ struct PrayerActivityLockScreenView: View {
     }
 }
 
+#if os(iOS)
 #Preview("Lock Screen", as: .content, using: PrayerActivityAttributes(prayer: "maghrib", date: .now.addingTimeInterval(5025), startDate: .now)) {
     PrayerActivityWidget()
 } contentStates: {
     PrayerActivityAttributes.ContentState()
 }
+#endif
 #endif

@@ -3,13 +3,14 @@
 //  Sujud
 //
 
-#if os(iOS)
+#if os(iOS) || os(macOS)
 import ActivityKit
 import Foundation
 
 /// The countdown to the next prayer on the Lock Screen and in the Dynamic
-/// Island, started by tapping the one at the top of the app. Only one runs
-/// at a time.
+/// Island, or in the Mac's menu bar, started by tapping the one at the top of
+/// the app. Only one runs at a time.
+@available(macOS 27.3, *)
 enum PrayerLiveActivity {
     /// The prayer time the running countdown is for, if there is one.
     static var current: Date? {

@@ -250,7 +250,11 @@ private struct PrayerTimesScreen: View {
             #if os(iOS)
             LiveActivityTimes(location: location)
             #else
-            PrayerTimesView(location: location)
+            if #available(macOS 27.3, *) {
+                LiveActivityTimes(location: location)
+            } else {
+                PrayerTimesView(location: location)
+            }
             #endif
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

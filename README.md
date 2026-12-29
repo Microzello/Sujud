@@ -13,7 +13,7 @@ Prayer times for where you are, and nothing else. [Get it on the App Store](http
 - Every time is calculated on the device, even offline, and nothing is collected
 - Notifications, widgets, Live Activities and a Qibla compass
 - Send the next prayer in Messages. The link opens an App Clip, so nobody needs to install anything
-- A full-screen countdown on the Mac and Apple TV
+- A countdown in the Mac's menu bar, and a full-screen one on the Mac and Apple TV
 
 It uses the Muslim World League's calculation method unless you pick another in Settings › Apps › Sujud.
 

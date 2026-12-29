@@ -42,7 +42,7 @@ Choose **"No, we do not collect data from this app"**. The label then reads **Da
 > • Send the next prayer in Messages. The link opens today's times in an App Clip, with nothing to install.
 > • Qibla compass on devices with a compass, beside the prayer times on iPad and an open iPhone Duo.
 > • An Apple Watch app and complications.
-> • On the Mac, a full-screen countdown on a black screen.
+> • On the Mac, a countdown in the menu bar, and a full-screen one on a black screen.
 > • On Apple TV, the countdown on a black screen, with today's times a click away.
 > • Follows your device's language and 12- or 24-hour time.
 >
@@ -71,6 +71,8 @@ salah,salat,namaz,muslim,islam,islamic,fajr,dhuhr,asr,maghrib,isha,ramadan,mosqu
 On the Mac, which went from 1.0.1 to 1.2:
 
 > • Widgets on the Mac, including Sun Path: the sun moves along the day's six times, and the sky changes with it.
+> • The next prayer counts down in the menu bar. Click it for the day's times, and click those to open Sujud. You can turn it off in Settings.
+> • On macOS 27.3, click the countdown at the top of the window to start a Live Activity, and again to stop it.
 > • Liquid Glass buttons on the Mac.
 > • Fixes the times on Macs that use a Persian, Islamic, Buddhist or Hebrew calendar.
 
@@ -124,13 +126,14 @@ Sign-in required: **No**.
 > Sujud has no account. Location Services are optional. On first launch Sujud opens a map and asks for location access. If access is allowed, it uses the current location and closes the map. If access is denied, move the map so the pin is on any place and tap the checkmark (top right). The pin button at the bottom right, beside the tab bar (bottom right of the window on Mac), changes the location later. The location button at the top left of the map uses the current location. Prayer times, widgets, notifications and the Qibla compass all work with a location chosen on the map.
 >
 > • The calculation method is in the Settings app under Apps › Sujud. On the Mac it is in Sujud › Settings.
-> • Tap the countdown at the top of the prayer times to start a Live Activity on the Lock Screen and in the Dynamic Island. Tap it again to stop it.
+> • Tap the countdown at the top of the prayer times to start a Live Activity on the Lock Screen and in the Dynamic Island, or in the menu bar on a Mac with macOS 27.3. Tap it again to stop it.
 > • iMessage app: in Messages, tap + and choose Sujud. Link sends the next prayer with a link to the App Clip. Countdown sends a message that counts down to it. Open Sujud once first, so it has a location.
 > • App Clip: opens from that link and shows the prayer times at the sender's city, in that city's time zone. The pin button at the top right switches to the current location, or any place on the map. Example link: https://appclip.apple.com/id?p=com.omarahmed.sujud.Clip&at=43.65,-79.40&tz=America/Toronto&city=Toronto
 > • The Qibla tab appears only on devices with a compass.
 > • Widgets: Lock Screen (gauge, rectangular, inline), Home Screen and Mac desktop (small, medium, large). Sun Path is medium only, and changes through the day with the prayer times.
 > • iPhone Duo and iPad: on their side, the prayer times and the Qibla compass are shown side by side.
 > • The Apple Watch app includes complications.
+> • Mac: the countdown in the menu bar opens a list of the prayer times. It can be turned off in Sujud › Settings.
 > • Mac: the button at the bottom left of the window (or View › Full-Screen Countdown, ⇧⌘F) turns every display black and shows the countdown to the next prayer, with the pointer hidden. Press any key or click to close it.
 > • Apple TV: Sujud opens to the countdown to the next prayer. Press Select to show today's times beside it, and again to hide them. Location Services are optional: if access is declined, choose Choose City and search for any city with the on-screen keyboard. While a city chosen this way is in use, swipe down on the countdown to reveal Choose City and change it.
 

@@ -16,6 +16,8 @@ struct SettingsView: View {
     @AppStorage(Preferences.asrKey, store: Preferences.store)
     private var asr = AsrMethod.default.rawValue
 
+    @AppStorage(MenuBarTimes.isShownKey) private var showsInMenuBar = true
+
     var body: some View {
         Form {
             Section {
@@ -30,6 +32,9 @@ struct SettingsView: View {
                     }
                 }
                 .pickerStyle(.radioGroup)
+            }
+            Section {
+                Toggle("Show in Menu Bar", isOn: $showsInMenuBar)
             }
         }
         .formStyle(.grouped)

@@ -23,7 +23,7 @@ It uses the Muslim World League's calculation method unless you pick another in 
   <img src="AppStore/Screenshots/Apple%20Watch%20-%201.png" width="20%" alt="Apple Watch">
 </p>
 
-The rest of the screenshots are in [AppStore/Screenshots](AppStore/Screenshots).
+The rest of the screenshots are in [AppStore/Screenshots](AppStore/Screenshots). There are also two short videos made for the App Store, of the sun going through a day: [the header](AppStore/Artwork/Header.mp4) and [the search banner](AppStore/Artwork/Search%20Results.mp4).
 
 ## Building it
 

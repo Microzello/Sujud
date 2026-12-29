@@ -60,23 +60,19 @@ salah,salat,namaz,muslim,islam,islamic,fajr,dhuhr,asr,maghrib,isha,ramadan,mosqu
 
 ## What's New in 1.2
 
+1.1.1 was replaced by 1.2 while it was waiting for review, so this covers both:
+
 > • Sujud in Messages: send the next prayer to anyone. The link opens your city's prayer times in an App Clip, with nothing to install, or send a countdown that ticks in the conversation for people who have Sujud.
-> • Live Activities now start from the countdown at the top. Tap it to start, and again to stop.
-> • Fixes the times on devices that use a Persian, Islamic, Buddhist or Hebrew calendar.
-
-On the Mac and Apple TV:
-
-> • Fixes the times on devices that use a Persian, Islamic, Buddhist or Hebrew calendar.
-
-## What's New in 1.1.1
-
 > • A new medium widget, Sun Path: the sun moves along the day's six times, and the sky changes with it.
+> • Live Activities now start from the countdown at the top. Tap it to start, and again to stop.
 > • On iOS 27, the Lock Screen countdown is the same size as the World Clock widget next to it.
+> • Fixes the times on devices that use a Persian, Islamic, Buddhist or Hebrew calendar.
 
-On the Mac, which went from 1.0.1 to 1.1.1:
+On the Mac, which went from 1.0.1 to 1.2:
 
 > • Widgets on the Mac, including Sun Path: the sun moves along the day's six times, and the sky changes with it.
 > • Liquid Glass buttons on the Mac.
+> • Fixes the times on Macs that use a Persian, Islamic, Buddhist or Hebrew calendar.
 
 ## What's New in 1.1
 
@@ -145,6 +141,7 @@ These are in `Screenshots/`, at the exact sizes App Store Connect asks for, as R
 - Apple Watch (416 × 496): `Apple Watch - 1`, `Apple Watch - 2 Complications` (the Modular face)
 - Mac (2880 × 1800): `Mac - 1 Dark`, `Mac - 2 Light`
 - Apple TV (3840 × 2160): `Apple TV - 1` (the countdown), `Apple TV - 2` (with today's times)
+- iMessage App, a section of its own that's required for iPhone and iPad: `iMessage iPhone 6.3 - 1 Dark`, `2 Times`, `3 Light` (1206 × 2622) and `iMessage iPad 13 - 1 Dark`, `2 Times`, `3 Light` (2064 × 2752). They show the picture that people without Sujud get, because the simulator leaves the live message blank: build once with `message.layout = picture`
 
 The widgets screenshots (`5 Widgets` on iPhone, `6 Open Widgets` on iPhone Duo, `4 Widgets` on iPad) are each two simulator screenshots taken seconds apart, split by a black bar: the bottom half of the Lock Screen (the Live Activity and the Lock Screen widgets) above the top half of the Today View or Home Screen (the Home Screen widgets, and the Live Activity in the Dynamic Island). They're taken just after waking, before "Swipe up to open" appears. `simctl io screenshot` leaves the Dynamic Island out unless it's given `--mask=black`, and the Duo's inner display needs `--display=3`.
 
@@ -157,6 +154,8 @@ Under App Clip on the version page, once a build with the clip is uploaded:
 - Header image (1800 × 1200, no alpha channel): `Artwork/App Clip.png`. `App Clip.swift` renders it from the app's own Sun Path drawing. It has no text, as the card has its own
 - Subtitle (56 max): `Today's prayer times and the countdown to the next.`
 - Action: Open
+
+These can only be filled in once a build with the clip is attached to the version, and the image only after the text is saved.
 
 The link is Apple's own, `https://appclip.apple.com/id?p=com.omarahmed.sujud.Clip`, followed by the place, so there's no website to set up. It only works once a version with the clip is in the App Store. Until then Messages shows a plain "App Clip" card.
 

@@ -271,7 +271,7 @@ struct SkyView: View {
             for position in [0.0, 1] {
                 let x = shape.point(at: position).x
                 let nearness = exp(-pow((sun - x) / (size.width * 0.3), 2))
-                let strength = twilight * (day > 0 ? 0.55 + 0.45 * nearness : nearness)
+                let strength = twilight * (nearness + (1 - nearness) * 0.55 * min(day * 2, 1))
                 glow(in: sky, at: CGPoint(x: x, y: horizon), width: 0.62 * size.width, height: horizon * 0.62,
                      Color(red: 1, green: 0.40, blue: 0.45), 0.42 * strength, power: 2)
                 glow(in: sky, at: CGPoint(x: x, y: horizon), width: 0.42 * size.width, height: horizon * 0.34,

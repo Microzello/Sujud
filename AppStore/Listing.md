@@ -138,7 +138,7 @@ Apple scales these down for smaller iPhones and iPads. The sizes are from [Scree
 
 These are in `Artwork/`. They go under Header and Search Results on the version page, and show on iOS and iPadOS 27 and later:
 
-- Header (3840 × 1646): `Header`, one day as the sun's path with the six times on it. The text stays inside the middle 1646 × 661, which is never cropped
+- Header (3840 × 1646, 60 fps, 13.6 seconds, HEVC): `Header.mp4`, the Sun Path widget's design. Like the Search Results video, it starts with the seconds ticking at sunset and then goes through a whole day as a time-lapse, so it loops. `Header.swift` renders it. `Header.png` is the first, still version. The text stays inside the middle 1646 × 661, which is never cropped
 - Search Results (3840 × 2560, 60 fps, 13.6 seconds, HEVC): `Search Results.mp4`, laid out like the medium widget. It starts with the seconds ticking at sunset, then goes through a whole day as a time-lapse and settles back where it started, so it loops. `Search Results.swift` renders it. `Search Results.png` is the same sunset as a still. The text stays inside the middle 2168 × 1030
 
-Images can't have an alpha channel. Videos are muted in search results, and must be 5 to 30 seconds at 30 or 60 fps. While there's a Search Results asset, search shows it in place of the screenshots.
+Images can't have an alpha channel. Videos are muted, and must be 5 to 30 seconds at 30 or 60 fps. While there's a Search Results asset, search shows it in place of the screenshots.

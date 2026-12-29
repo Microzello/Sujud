@@ -165,17 +165,14 @@ struct OpenAppView: View {
     }
 }
 
-/// White in light mode, black in dark mode, like the app.
+/// Empty, so the system draws its own: white in light mode, and a soft dark
+/// gradient in dark mode. The watch's Smart Stack stays black.
 extension ShapeStyle where Self == Color {
     static var widgetBackground: Color {
-        #if os(iOS)
-        Color(uiColor: .systemBackground)
-        #elseif os(macOS)
-        Color(nsColor: NSColor(name: nil) { appearance in
-            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? .black : .white
-        })
-        #else
+        #if os(watchOS)
         .black
+        #else
+        .clear
         #endif
     }
 }

@@ -57,6 +57,10 @@ salah,salat,namaz,muslim,islam,islamic,fajr,dhuhr,asr,maghrib,isha,ramadan,mosqu
 
 **Copyright**: 2026 Omar Ahmed
 
+## What's New in 1.1.1 (iPhone and iPad)
+
+> • On iOS 27, the Lock Screen countdown is the same size as the World Clock widget next to it.
+
 ## What's New in 1.1
 
 > • Made for iPhone Duo. Open it, turn it on its side, and the prayer times and the Qibla compass are next to each other. iPad does the same.

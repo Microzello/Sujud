@@ -77,21 +77,7 @@ struct NextPrayerWidgetView: View {
             default:
                 // Laid out like the Clock app's World Clock widget: the name
                 // and time on one line, and the countdown large below.
-                #if os(watchOS)
                 NextPrayerRectangularView(next: next, countdown: countdown)
-                #else
-                VStack(alignment: .leading, spacing: 0) {
-                    NextPrayerTitle(next: next)
-                        .font(.headline)
-                        .minimumScaleFactor(0.7)
-                    // "0:54:26" is wider than the World Clock's "04:32".
-                    countdown
-                        .font(.title3)
-                        .minimumScaleFactor(0.6)
-                }
-                .lineLimit(1)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                #endif
             }
         } else {
             switch family {
@@ -134,6 +120,46 @@ struct NextPrayerRectangularView: View {
             .lineLimit(1)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
+    }
+}
+#else
+/// The Lock Screen's rectangular widget, matching the World Clock beside it.
+struct NextPrayerRectangularView: View {
+    let next: PrayerEvent
+    let countdown: Text
+
+    var body: some View {
+        if #available(iOS 27, *) {
+            // iOS 27 made the World Clock's time smaller, two thirds of the
+            // Lock Screen's 40-point titles; no text style is that size. The
+            // countdown only shrinks to fit the width: `.title3` shrank for
+            // the height too, but not on every iPhone.
+            VStack(alignment: .leading, spacing: 5) {
+                title
+                countdown
+                    .font(.system(size: 40 * 2 / 3))
+                    .minimumScaleFactor(0.6)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                title
+                // "0:54:26" is wider than the World Clock's "04:32".
+                countdown
+                    .font(.title3)
+                    .minimumScaleFactor(0.6)
+            }
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var title: some View {
+        NextPrayerTitle(next: next)
+            .font(.headline)
+            .minimumScaleFactor(0.7)
     }
 }
 #endif

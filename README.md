@@ -1,21 +1,40 @@
 # Sujud
 
-Prayer times for where you are, and nothing else. For iPhone, iPad, Apple Watch, Mac and Apple TV.
+Prayer times for where you are, and nothing else. [Get it on the App Store](https://apps.apple.com/app/id6818412147) for iPhone, iPad, Apple Watch, Mac and Apple TV.
 
-- Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha, with a countdown to the next prayer
+<p>
+  <img src="AppStore/Screenshots/iPhone%206.3%20-%201%20Dark.png" width="250" alt="Today's six times, under the countdown to Maghrib">
+  <img src="AppStore/Screenshots/iPhone%206.3%20-%205%20Widgets.png" width="250" alt="The Live Activity and widgets on the Lock Screen and Home Screen">
+  <img src="AppStore/Screenshots/iPhone%206.3%20-%203%20Qibla.png" width="250" alt="The Qibla compass">
+</p>
+
+- Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha, with a countdown to the next one
 - Uses your current location, or any place you choose on the map
 - Every time is calculated on the device, even offline, and nothing is collected
 - Notifications, widgets, Live Activities and a Qibla compass
 - Send the next prayer in Messages. The link opens an App Clip, so nobody needs to install anything
-- On the Mac and Apple TV, a full-screen countdown on a black screen
-- The calculation method is in Settings › Apps › Sujud (Muslim World League by default)
+- A full-screen countdown on the Mac and Apple TV
+
+It uses the Muslim World League's calculation method unless you pick another in Settings › Apps › Sujud.
+
+<p>
+  <img src="AppStore/Screenshots/iPhone%20Duo%20-%201%20Open%20Dark.png" height="190" alt="iPhone Duo, with the times beside the compass">
+  <img src="AppStore/Screenshots/Apple%20TV%20-%202.png" height="190" alt="Apple TV, with the countdown beside today's times">
+  <img src="AppStore/Screenshots/Apple%20Watch%20-%201.png" height="190" alt="Apple Watch">
+</p>
+
+The rest of the screenshots are in [AppStore/Screenshots](AppStore/Screenshots).
+
+## Building it
+
+Open `Sujud.xcodeproj` in Xcode 27.3 and run the `Sujud` scheme, or `SujudTV` for Apple TV. There's nothing else to install. It runs in the simulator as it is. For your own device, change the team and the `com.omarahmed.sujud` identifiers to yours.
+
+It needs iOS 26, watchOS 26, macOS 15 or tvOS 17.
 
 ## Support
 
-Email [omar@omarconsultancy.com](mailto:omar@omarconsultancy.com) or [open an issue](https://github.com/Microzello/Sujud/issues).
-
-[Privacy Policy](AppStore/PrivacyPolicy.md)
+Email [omar@omarconsultancy.com](mailto:omar@omarconsultancy.com) or [open an issue](https://github.com/Microzello/Sujud/issues). There's also a [privacy policy](AppStore/PrivacyPolicy.md), which is short.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The prayer time calculations are ported from [praytime.js](https://praytimes.org), also MIT, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). The prayer time calculations are ported from [praytime.js](https://praytimes.org), also MIT ([notices](THIRD_PARTY_NOTICES.md)).

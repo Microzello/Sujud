@@ -74,6 +74,10 @@ On the Mac, which went from 1.0.1 to 1.2:
 > • Liquid Glass buttons on the Mac.
 > • Fixes the times on Macs that use a Persian, Islamic, Buddhist or Hebrew calendar.
 
+On the Apple TV, which went from 1.1 to 1.2:
+
+> • Fixes the countdown and the times on Apple TVs that use a Persian, Islamic, Buddhist or Hebrew calendar.
+
 ## What's New in 1.1
 
 > • Made for iPhone Duo. Open it, turn it on its side, and the prayer times and the Qibla compass are next to each other. iPad does the same.

@@ -33,6 +33,9 @@ let begin = angle(at[4] - (17*60+42.98)/3600.0)
 /// The clock ticks real seconds for the first two, speeds up smoothly, and
 /// slows down again as the sun comes back to the same place.
 let ticking = 2.0, ramp = 1.6
+/// The video starts this long before that, near Dhuhr. App Store Connect takes
+/// the cover picture from 5 seconds in, which is then the sunset.
+let lead = 4.2
 let real = (1/3600.0) / ((1 + warp*cos(begin))*12 / .pi)
 /// How much of full speed has built up by `t`: a smooth step's area.
 func area(_ x: Double) -> Double { let q = min(max(x/ramp, 0), 1); return ramp*(q*q*q*q*(q*q - 3*q + 2.5)) + max(x-ramp, 0) }
@@ -168,7 +171,7 @@ if still {
     while !input.isReadyForMoreMediaData { usleep(2000) }
     var pb: CVPixelBuffer?; CVPixelBufferPoolCreatePixelBuffer(nil, ad.pixelBufferPool!, &pb)
     CVBufferSetAttachment(pb!, kCVImageBufferCGColorSpaceKey, rgb, .shouldPropagate)
-    CVPixelBufferLockBaseAddress(pb!, []); draw(Double(i)/Double(fps), into: CVPixelBufferGetBaseAddress(pb!)!.assumingMemoryBound(to: UInt16.self), CVPixelBufferGetBytesPerRow(pb!)/2); CVPixelBufferUnlockBaseAddress(pb!, [])
+    CVPixelBufferLockBaseAddress(pb!, []); draw((Double(i)/Double(fps) + loop - lead).truncatingRemainder(dividingBy: loop), into: CVPixelBufferGetBaseAddress(pb!)!.assumingMemoryBound(to: UInt16.self), CVPixelBufferGetBytesPerRow(pb!)/2); CVPixelBufferUnlockBaseAddress(pb!, [])
     ad.append(pb!, withPresentationTime: CMTime(value: CMTimeValue(i), timescale: fps))
   } }
   input.markAsFinished(); w.endSession(atSourceTime: CMTime(value: CMTimeValue(n), timescale: fps))

@@ -16,6 +16,8 @@ struct PrayerEntry: TimelineEntry {
     let progress: Double
     /// When each prayer next comes around, today or tomorrow, as in the app.
     let times: [Prayer: Date]
+    /// Where the sun is among today's prayers.
+    var path: SunPath?
 
     static var sample: PrayerEntry {
         let now = Date.now
@@ -30,7 +32,8 @@ struct PrayerEntry: TimelineEntry {
             times: [
                 .fajr: at(5, 38), .sunrise: at(7, 14), .dhuhr: at(13, 7),
                 .asr: at(16, 24), .maghrib: at(19, 1), .isha: at(20, 30),
-            ]
+            ],
+            path: .sample
         )
     }
 
@@ -93,7 +96,8 @@ struct PrayerTimelineProvider: TimelineProvider {
             date: date,
             next: status.next,
             progress: status.progress(at: date),
-            times: timetable.upcoming(after: date).mapValues(\.date)
+            times: timetable.upcoming(after: date).mapValues(\.date),
+            path: SunPath(at: date, timetable: timetable)
         )
     }
 }

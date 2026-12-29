@@ -129,6 +129,64 @@ struct TimetableTests {
     }
 }
 
+struct SunPathTests {
+    private func path(_ zone: String, _ latitude: Double, _ longitude: Double, _ components: DateComponents) throws -> (path: SunPath, status: PrayerStatus) {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: zone))
+        let timetable = Timetable(latitude: latitude, longitude: longitude, calculator: PrayTimes(), calendar: calendar)
+        let date = try #require(calendar.date(from: components))
+        return (try #require(SunPath(at: date, timetable: timetable)), timetable.status(at: date))
+    }
+
+    private func toronto(_ month: Int, _ hour: Int, _ minute: Int = 0) throws -> SunPath {
+        try path("America/Toronto", 43.65, -79.38, DateComponents(year: 2026, month: month, day: 15, hour: hour, minute: minute)).path
+    }
+
+    @Test(arguments: [1, 4, 7, 10])
+    func prayersAreInOrderAndTheSunCrossesTheHorizonAtSunriseAndSunset(month: Int) throws {
+        let path = try toronto(month, 12)
+        let positions = try Prayer.allCases.map { try #require(path.positions[$0]) }
+        #expect(positions == positions.sorted())
+        #expect(path.positions[.sunrise] == 0)
+        #expect(path.positions[.dhuhr] == 0.5)
+        // Maghrib is a minute after sunset by this method.
+        #expect(abs(try #require(path.positions[.maghrib]) - 1) < 0.01)
+        #expect(path.sunRises)
+    }
+
+    @Test func theSunOnlyMovesForwardThroughTheDay() throws {
+        // From after the middle of the night, which is 1:20 AM in summer.
+        let suns = try (2...24).map { try toronto(7, $0).sun }
+        #expect(suns == suns.sorted())
+        #expect(suns.allSatisfy { $0 >= SunPath.start && $0 <= SunPath.end })
+    }
+
+    @Test func eveningCarriesOnPastMidnightUntilTheMiddleOfTheNight() throws {
+        #expect(try toronto(7, 1).sun > 1)
+        #expect(try toronto(7, 2).sun < 0)
+        // Clocks in Ürümqi are two hours ahead of the sun.
+        let urumqi = { try self.path("Asia/Shanghai", 43.8, 87.6, DateComponents(year: 2026, month: 12, day: 15, hour: $0)).path.sun }
+        #expect(try urumqi(1) > 1)
+        #expect(try urumqi(3) < 0)
+    }
+
+    @Test func twilightLastsFromFajrToIsha() throws {
+        #expect(try toronto(1, 3).twilight == 0)
+        #expect(try toronto(1, 22).twilight == 0)
+        #expect(try toronto(1, 7, 30).twilight > 0.5)
+        #expect(try toronto(1, 17, 15).twilight > 0.5)
+        #expect(abs(try toronto(1, 12, 27).twilight - 0.25) < 0.01)
+    }
+
+    @Test(arguments: [(6, 1), (6, 13), (12, 13)])
+    func polarDaysHaveAPathWithoutASunrise(month: Int, hour: Int) throws {
+        let path = try path("Europe/Oslo", 69.65, 18.96, DateComponents(year: 2026, month: month, day: 15, hour: hour)).path
+        #expect(!path.sunRises)
+        #expect(path.positions[.dhuhr] == 0.5)
+        #expect(path.positions[.sunrise] == nil)
+    }
+}
+
 struct QiblaTests {
     @Test func bearingsMatchKnownValues() {
         #expect(abs(Qibla.bearing(latitude: 40.7128, longitude: -74.0060) - 58.5) < 0.5)

@@ -2707,6 +2707,76 @@
         }
       }
     },
+    "Sun Path" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسار الشمس"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সূর্যের পথ"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonnenbahn"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorrido del sol"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسیر خورشید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Course du soleil"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jalur Matahari"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laluan Matahari"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Путь солнца"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güneşin Yolu"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سورج کا راستہ"
+          }
+        }
+      }
+    },
     "Sunrise" : {
       "comment" : "Time of sunrise, the end of Fajr",
       "localizations" : {
@@ -2845,6 +2915,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آج کے نماز کے اوقات اور اگلی نماز کی الٹی گنتی۔"
+          }
+        }
+      }
+    },
+    "Today’s prayers along the sun’s path, and the countdown to the next." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صلوات اليوم على مسار الشمس، والعد التنازلي للصلاة القادمة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সূর্যের পথ ধরে আজকের নামাজ এবং পরবর্তী নামাজের কাউন্টডাউন।"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die heutigen Gebete entlang der Sonnenbahn und der Countdown bis zum nächsten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las oraciones de hoy a lo largo del recorrido del sol y la cuenta atrás para la próxima."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمازهای امروز در مسیر خورشید و شمارش معکوس تا نماز بعدی."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les prières du jour le long de la course du soleil et le compte à rebours jusqu’à la prochaine."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salat hari ini di sepanjang jalur matahari dan hitung mundur ke salat berikutnya."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat hari ini di sepanjang laluan matahari dan kiraan detik ke solat seterusnya."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Намазы на сегодня вдоль пути солнца и обратный отсчёт до следующего."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güneşin yolu boyunca bugünün namazları ve sonraki namaza geri sayım."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سورج کے راستے پر آج کی نمازیں اور اگلی نماز کی الٹی گنتی۔"
           }
         }
       }

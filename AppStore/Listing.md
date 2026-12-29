@@ -57,9 +57,12 @@ salah,salat,namaz,muslim,islam,islamic,fajr,dhuhr,asr,maghrib,isha,ramadan,mosqu
 
 **Copyright**: 2026 Omar Ahmed
 
-## What's New in 1.1.1 (iPhone and iPad)
+## What's New in 1.1.1
 
+> • A new medium widget, Sun Path: the sun moves along the day's six times, and the sky changes with it.
 > • On iOS 27, the Lock Screen countdown is the same size as the World Clock widget next to it.
+
+Leave the second line out on the Mac.
 
 ## What's New in 1.1
 
@@ -109,7 +112,7 @@ Sign-in required: **No**.
 > • The calculation method is in the Settings app under Apps › Sujud. On the Mac it is in Sujud › Settings.
 > • Tap any prayer in the list to start a Live Activity countdown on the Lock Screen and in the Dynamic Island.
 > • The Qibla tab appears only on devices with a compass.
-> • Widgets: Lock Screen (gauge, rectangular, inline), Home Screen and Mac desktop (small, medium, large).
+> • Widgets: Lock Screen (gauge, rectangular, inline), Home Screen and Mac desktop (small, medium, large). Sun Path is medium only, and changes through the day with the prayer times.
 > • iPhone Duo and iPad: on their side, the prayer times and the Qibla compass are shown side by side.
 > • The Apple Watch app includes complications.
 > • Mac: the button at the bottom left of the window (or View › Full-Screen Countdown, ⇧⌘F) turns every display black and shows the countdown to the next prayer, with the pointer hidden. Press any key or click to close it.
@@ -133,7 +136,9 @@ Apple scales these down for smaller iPhones and iPads. The sizes are from [Scree
 
 ## Header and Search Results
 
-These are in `Artwork/`, as RGB PNGs with no alpha channel. They go under Header and Search Results on the version page, and show on iOS and iPadOS 27 and later:
+These are in `Artwork/`. They go under Header and Search Results on the version page, and show on iOS and iPadOS 27 and later:
 
 - Header (3840 × 1646): `Header`, one day as the sun's path with the six times on it. The text stays inside the middle 1646 × 661, which is never cropped
-- Search Results (3840 × 2560): `Search Results`, the countdown beside the six times, laid out like the medium widget. The text stays inside the middle 2168 × 1030
+- Search Results (3840 × 2560, 60 fps, 13.6 seconds, HEVC): `Search Results.mp4`, laid out like the medium widget. It starts with the seconds ticking at sunset, then goes through a whole day as a time-lapse and settles back where it started, so it loops. `Search Results.swift` renders it. `Search Results.png` is the same sunset as a still. The text stays inside the middle 2168 × 1030
+
+Images can't have an alpha channel. Videos are muted in search results, and must be 5 to 30 seconds at 30 or 60 fps. While there's a Search Results asset, search shows it in place of the screenshots.

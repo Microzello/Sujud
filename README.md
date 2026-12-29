@@ -3,9 +3,9 @@
 Prayer times for where you are, and nothing else. [Get it on the App Store](https://apps.apple.com/app/id6818412147) for iPhone, iPad, Apple Watch, Mac and Apple TV.
 
 <p>
-  <img src="AppStore/Screenshots/iPhone%206.3%20-%201%20Dark.png" width="250" alt="Today's six times, under the countdown to Maghrib">
-  <img src="AppStore/Screenshots/iPhone%206.3%20-%205%20Widgets.png" width="250" alt="The Live Activity and widgets on the Lock Screen and Home Screen">
-  <img src="AppStore/Screenshots/iPhone%206.3%20-%203%20Qibla.png" width="250" alt="The Qibla compass">
+  <img src="AppStore/Screenshots/iPhone%206.3%20-%201%20Dark.png" width="32%" alt="Today's six times, under the countdown to Maghrib">
+  <img src="AppStore/Screenshots/iPhone%206.3%20-%205%20Widgets.png" width="32%" alt="The Live Activity and widgets on the Lock Screen and Home Screen">
+  <img src="AppStore/Screenshots/iPhone%206.3%20-%203%20Qibla.png" width="32%" alt="The Qibla compass">
 </p>
 
 - Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha, with a countdown to the next one
@@ -18,9 +18,9 @@ Prayer times for where you are, and nothing else. [Get it on the App Store](http
 It uses the Muslim World League's calculation method unless you pick another in Settings › Apps › Sujud.
 
 <p>
-  <img src="AppStore/Screenshots/iPhone%20Duo%20-%201%20Open%20Dark.png" height="190" alt="iPhone Duo, with the times beside the compass">
-  <img src="AppStore/Screenshots/Apple%20TV%20-%202.png" height="190" alt="Apple TV, with the countdown beside today's times">
-  <img src="AppStore/Screenshots/Apple%20Watch%20-%201.png" height="190" alt="Apple Watch">
+  <img src="AppStore/Screenshots/iPhone%20Duo%20-%201%20Open%20Dark.png" width="34%" alt="iPhone Duo, with the times beside the compass">
+  <img src="AppStore/Screenshots/Apple%20TV%20-%202.png" width="42%" alt="Apple TV, with the countdown beside today's times">
+  <img src="AppStore/Screenshots/Apple%20Watch%20-%201.png" width="20%" alt="Apple Watch">
 </p>
 
 The rest of the screenshots are in [AppStore/Screenshots](AppStore/Screenshots).

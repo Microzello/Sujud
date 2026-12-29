@@ -170,4 +170,6 @@ These are in `Artwork/`. They go under Header and Search Results on the version 
 - Header (3840 × 1646, 60 fps, 13.6 seconds, HEVC): `Header.mp4`, the Sun Path widget's design. Like the Search Results video, it goes through a whole day as a time-lapse from Dhuhr, slowing down at sunset for two seconds of ticking, so it loops. `Header.swift` renders it. `Header.png` is the first, still version. The text stays inside the middle 1646 × 661, which is never cropped
 - Search Results (3840 × 2560, 60 fps, 13.6 seconds, HEVC): `Search Results.mp4`, laid out like the medium widget. It goes through a whole day as a time-lapse from Dhuhr, slowing down at sunset for two seconds of ticking, so it loops. `Search Results.swift` renders it. `Search Results.png` is the same sunset as a still. The text stays inside the middle 2168 × 1030
 
+`Header.webp` and `Search Results.webp` are small, 20 fps versions for the README, because GitHub doesn't play videos from the repository.
+
 Images can't have an alpha channel. Videos are muted, and must be 5 to 30 seconds at 30 or 60 fps. Apple uses the frame at 5 seconds as the cover picture, which is why the sunset is there; another can only be chosen in Safari, under Asset Library › the video › Set a Poster Frame. While there's a Search Results asset, search shows it in place of the screenshots.

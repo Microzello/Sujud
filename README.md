@@ -23,7 +23,14 @@ It uses the Muslim World League's calculation method unless you pick another in 
   <img src="AppStore/Screenshots/Apple%20Watch%20-%201.png" width="20%" alt="Apple Watch">
 </p>
 
-The rest of the screenshots are in [AppStore/Screenshots](AppStore/Screenshots). There are also two short videos made for the App Store, of the sun going through a day: [the header](AppStore/Artwork/Header.mp4) and [the search banner](AppStore/Artwork/Search%20Results.mp4).
+The rest of the screenshots are in [AppStore/Screenshots](AppStore/Screenshots).
+
+These two loops were made for the App Store page. Click one to download the full video.
+
+<p>
+  <a href="https://github.com/Microzello/Sujud/raw/main/AppStore/Artwork/Header.mp4"><img src="AppStore/Artwork/Header.webp" width="59%" alt="The sun going through a day along its path, slowing down at sunset"></a>
+  <a href="https://github.com/Microzello/Sujud/raw/main/AppStore/Artwork/Search%20Results.mp4"><img src="AppStore/Artwork/Search%20Results.webp" width="38%" alt="The same day with the countdown beside the six times"></a>
+</p>
 
 ## Building it
 

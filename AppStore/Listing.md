@@ -62,7 +62,10 @@ salah,salat,namaz,muslim,islam,islamic,fajr,dhuhr,asr,maghrib,isha,ramadan,mosqu
 > • A new medium widget, Sun Path: the sun moves along the day's six times, and the sky changes with it.
 > • On iOS 27, the Lock Screen countdown is the same size as the World Clock widget next to it.
 
-Leave the second line out on the Mac.
+On the Mac, which went from 1.0.1 to 1.1.1:
+
+> • Widgets on the Mac, including Sun Path: the sun moves along the day's six times, and the sky changes with it.
+> • Liquid Glass buttons on the Mac.
 
 ## What's New in 1.1
 
